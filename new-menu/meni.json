@@ -1,0 +1,187 @@
+{
+"kategorije": [
+{"id": "signature", "naziv": "Signature kokteli", "doba": "noc", "opis": "Naši potpisi. Pravimo ih samo ovde.",
+ "stavke": [
+  {"naziv": "Vibe", "cena": 740, "opis": "pink džin, pire od manga, limun, sveža nana", "ukus": "egzotičan, tropski, osvežavajući", "slika": "vibe", "boja": "#ff5f00", "oznaka": "nosi naše ime"},
+  {"naziv": "French Kiss", "cena": 650, "opis": "rum, apsint, pire od maline, limun, angostura", "ukus": "intenzivan, voćni, tajanstven", "slika": "french-kiss", "boja": "#a3141f"},
+  {"naziv": "Calypso", "cena": 650, "opis": "vodka, Aperol, ananas, pire od marakuje, limun", "ukus": "tropski, sladak, zabavan", "slika": "calypso", "boja": "#ec7a3c"},
+  {"naziv": "Cartel", "cena": 740, "opis": "Jägermeister, Amaretto Disaronno, ceđena pomorandža i limun", "ukus": "biljni, slatko-kiseo, bogat", "slika": "cartel", "boja": "#c2752b"},
+  {"naziv": "Gin & Grape", "cena": 620, "opis": "džin, sveže grožđe, zova, limun", "ukus": "svež, floralan, voćni", "slika": "gin-grape", "boja": "#cfca4e"},
+  {"naziv": "Premium Tiki", "cena": 820, "opis": "rum, amaretto, triple sec, pire od manga, ananas, limun", "slika": "premium-tiki", "boja": "#c23f97"},
+  {"naziv": "La Rosa", "cena": 620, "opis": "tekila, voćni pire, krem liker, limun", "boja": "#f0567c"},
+  {"naziv": "Cartier", "cena": 680, "opis": "vodka, Aperol, zova, sveže ceđeni grejpfrut i limun", "ukus": "elegantan, citrusan, floralan", "slika": "cartier", "boja": "#cc7440"}
+ ]},
+
+{"id": "special", "naziv": "Special kokteli", "doba": "noc", "opis": "Stižu u čašama iznenađenja.",
+ "stavke": [
+  {"naziv": "Violet Royale", "cena": 680, "opis": "gin, lavanda, creme de cassis, limun", "slika": "violet-royale", "boja": "#8b3fa8"},
+  {"naziv": "Velvet Cherry", "cena": 680, "opis": "vodka, višnja, vanila, limun", "slika": "velvet-cherry", "boja": "#d0202e"},
+  {"naziv": "Desert Bloom", "cena": 780, "opis": "tequila, lavanda, pink tonic, limun", "boja": "#ea6f9e"},
+  {"naziv": "Serbian Spritz", "cena": 780, "opis": "gin, Tamjanika, limun, nana, limunska trava", "slika": "serbian-spritz", "boja": "#dcb548"}
+ ]},
+
+{"id": "spritz", "naziv": "Spritz & light", "doba": "noc",
+ "stavke": [
+  {"naziv": "Aperol Spritz", "cena": 560, "opis": "prosecco, Aperol, soda voda", "ukus": "osvežavajući, gorak, penušav", "slika": "aperol-spritz", "boja": "#ee4e06"},
+  {"naziv": "Hugo Spritz", "cena": 560, "opis": "prosecco, sirup od zove, sveža nana, limeta", "ukus": "lagan, floralan, osvežavajući", "slika": "hugo-spritz", "boja": "#b9c24a"}
+ ]},
+
+{"id": "sour", "naziv": "Refreshing & sour", "doba": "noc",
+ "stavke": [
+  {"naziv": "Mojito", "cena": 650, "opis": "rum, sveža nana, limeta, šećerni sirup", "ukus": "mentol, kiseo, osvežavajući", "slika": "mojito", "boja": "#b9b83a"},
+  {"naziv": "Moscow Mule", "cena": 620, "opis": "vodka, ginger beer, limeta, nana, u bakarnoj šolji", "ukus": "pikantan, svež, citrusan", "slika": "moscow-mule", "boja": "#d07a50"},
+  {"naziv": "Margarita", "cena": 620, "opis": "tekila, triple sec, limeta", "ukus": "oštar, citrusan, klasičan", "slika": "margarita", "boja": "#c6cdaa"},
+  {"naziv": "Paloma", "cena": 590, "opis": "tekila, limeta, pink grejpfrut soda", "ukus": "citrusan, osvežavajući", "slika": "paloma", "boja": "#ea8450"},
+  {"naziv": "Whiskey Sour", "cena": 650, "opis": "burbon, limun, angostura", "ukus": "citrusan, kremast", "slika": "whiskey-sour", "boja": "#bd8a12"},
+  {"naziv": "Amaretto Sour", "cena": 620, "opis": "Amaretto Disaronno, limun, biter", "ukus": "slatko-kiseo, orašast, kremast", "slika": "amaretto-sour", "boja": "#b06c12"},
+  {"naziv": "Clover Club", "cena": 650, "opis": "džin, pire od maline, limun", "ukus": "voćni, kiseo, svilenkast", "slika": "clover-club", "boja": "#b02a55"},
+  {"naziv": "Long Island", "cena": 720, "opis": "vodka, džin, tekila, rum, triple sec, limun, Coca-Cola", "ukus": "snažan, citrusan, legendaran", "slika": "long-island", "boja": "#a8551e"}
+ ]},
+
+{"id": "classic", "naziv": "Classic & elegant", "doba": "noc",
+ "stavke": [
+  {"naziv": "Espresso Martini", "cena": 650, "opis": "vodka, Kahlúa, espresso", "ukus": "kremast, bogat, energetski", "slika": "espresso-martini", "boja": "#c08a4e"},
+  {"naziv": "Negroni", "cena": 650, "opis": "džin, Campari, slatki vermut", "ukus": "gorak, snažan, klasičan", "slika": "negroni", "boja": "#c2521a"},
+  {"naziv": "Boulevardier", "cena": 650, "opis": "burbon, Campari, slatki vermut", "ukus": "snažan, gorak, kompleksan", "slika": "boulevardier", "boja": "#b8451a"},
+  {"naziv": "Old Fashioned", "cena": 690, "opis": "burbon, demerara sirup, angostura", "ukus": "bogat, začinjen, moćan", "slika": "old-fashioned", "boja": "#d08c14"}
+ ]},
+
+{"id": "pivo", "naziv": "Pivo & cider", "doba": "noc",
+ "stavke": [
+  {"naziv": "Birra Moretti", "cena": 220, "mera": "0,25", "opis": "točeno"},
+  {"naziv": "Heineken", "cena": 350, "mera": "0,25"},
+  {"naziv": "Zaječarsko", "cena": 250, "mera": "0,33"},
+  {"naziv": "Corona", "cena": 450, "mera": "0,33"},
+  {"naziv": "Somersby", "cena": 310, "mera": "0,33", "opis": "jabuka, kruška, borovnica, mango"}
+ ]},
+
+{"id": "vino", "naziv": "Vino", "doba": "noc",
+ "stavke": [
+  {"naziv": "Stota suza Tamjanika", "cena": 450, "mera": "0,187"},
+  {"naziv": "Plantaže Chardonnay", "cena": 450, "mera": "0,187"},
+  {"naziv": "Plantaže Rosé", "cena": 450, "mera": "0,187"},
+  {"naziv": "Plantaže Vranac", "cena": 450, "mera": "0,187"},
+  {"naziv": "Vranac Pro Corde", "cena": 520}
+ ]},
+
+{"id": "zestoko", "naziv": "Žestoko", "doba": "noc",
+ "stavke": [
+  {"naziv": "Dragačevka zlatna", "cena": 240, "mera": "0,03", "opis": "šljiva"},
+  {"naziv": "Kablarska kraljica", "cena": 240, "mera": "0,03", "opis": "šljiva"},
+  {"naziv": "Dunja, kajsija, viljamovka", "cena": 240, "mera": "0,03", "opis": "Takovo"},
+  {"naziv": "Meduška", "cena": 240, "mera": "0,03"},
+  {"naziv": "Jack Daniel’s", "cena": 350, "mera": "0,03", "opis": "viski"},
+  {"naziv": "Johnnie Walker Black", "cena": 380, "mera": "0,03", "opis": "viski"},
+  {"naziv": "Jameson", "cena": 320, "mera": "0,03", "opis": "viski"},
+  {"naziv": "Smirnoff", "cena": 240, "mera": "0,03", "opis": "vodka"},
+  {"naziv": "Grey Goose", "cena": 390, "mera": "0,03", "opis": "vodka"},
+  {"naziv": "Bombay Sapphire", "cena": 240, "mera": "0,05", "opis": "džin"},
+  {"naziv": "Hendrick’s", "cena": 370, "opis": "džin"},
+  {"naziv": "Whitley Neill", "cena": 320, "opis": "pink džin"},
+  {"naziv": "Old Pascas", "cena": 240, "opis": "rum"},
+  {"naziv": "Olmeca", "cena": 260, "opis": "tekila"},
+  {"naziv": "Jägermeister", "cena": 280, "mera": "0,03"},
+  {"naziv": "Gorki list", "cena": 220, "mera": "0,03"},
+  {"naziv": "Vermut", "cena": 220, "mera": "0,03"},
+  {"naziv": "Baileys", "cena": 250}
+ ]},
+
+{"id": "bez", "naziv": "Bez alkohola", "doba": "oba",
+ "stavke": [
+  {"naziv": "Virgin Mojito", "cena": 540, "opis": "sveža nana, limeta, šećerni sirup, soda voda", "ukus": "svež, citrusan, bezalkoholni", "slika": "virgin-mojito", "boja": "#b9b83a"},
+  {"naziv": "Tropical Breeze", "cena": 540, "opis": "ananas, pomorandža, limun, kisela voda", "boja": "#ff8a00"},
+  {"naziv": "Vibe Fresh", "cena": 380, "opis": "ceđena pomorandža, jabuka, šargarepa", "boja": "#ff6a00"}
+ ]},
+
+{"id": "kafa", "naziv": "Kafa", "doba": "dan", "dodaci": {"naziv": "Dodaci", "cena": 70, "stavke": ["mleko", "ovseno mleko", "bademovo mleko", "šlag"]},
+ "stavke": [
+  {"naziv": "Pistać kafa", "cena": 270, "opis": "sa ivicom od pistaća", "slika": "pistac-kafa"},
+  {"naziv": "Latte karamela", "cena": 240, "slika": "latte-karamela", "oznaka": "zimski ukus"},
+  {"naziv": "Domaća kafa", "cena": 140, "opis": "sa mlekom 150", "slika": "domaca-kafa"},
+  {"naziv": "Espresso", "cena": 170},
+  {"naziv": "Macchiato", "cena": 180},
+  {"naziv": "Cappuccino", "cena": 190},
+  {"naziv": "Dupli espresso", "cena": 250, "opis": "sa mlekom 270"},
+  {"naziv": "Americano", "cena": 170},
+  {"naziv": "Latte", "cena": 210},
+  {"naziv": "Čoko latte", "cena": 230},
+  {"naziv": "Kinder Bueno, Ferrero Rocher, Nutella", "cena": 270, "opis": "espresso sa ukusom"},
+  {"naziv": "Crna moka, bela moka", "cena": 240},
+  {"naziv": "Matcha latte", "cena": 270, "opis": "sa jagodom 340"},
+  {"naziv": "Ice kafa", "cena": 320},
+  {"naziv": "Irish kafa", "cena": 310},
+  {"naziv": "Nescafé", "cena": 200}
+ ]},
+
+{"id": "toplo", "naziv": "Topli napici", "doba": "dan",
+ "stavke": [
+  {"naziv": "Kuvano vino", "cena": 280, "slika": "kuvano-vino", "oznaka": "zimski ukus"},
+  {"naziv": "Kakao", "cena": 190, "slika": "kakao", "oznaka": "zimski ukus"},
+  {"naziv": "Topla čokolada", "cena": 220, "opis": "crna ili bela, sa šlagom 260"},
+  {"naziv": "Čaj Ronnefeldt", "cena": 190}
+ ]},
+
+{"id": "sveze", "naziv": "Limunade & sveže", "doba": "dan",
+ "stavke": [
+  {"naziv": "Limunada", "cena": 220, "opis": "sa ukusom 260: jagoda, malina, tropical, breskva, borovnica, lubenica", "slika": "limunada"},
+  {"naziv": "Homemade ice tea", "cena": 260, "opis": "jagoda, malina, tropical, breskva, borovnica, lubenica", "slika": "ice-tea"},
+  {"naziv": "Ceđena pomorandža", "cena": 340},
+  {"naziv": "Ceđeni grejp", "cena": 360},
+  {"naziv": "Ceđeni mix", "cena": 340, "opis": "pomorandža, grejp, limun"},
+  {"naziv": "Immuno elixir", "cena": 420, "opis": "jabuka, pomorandža, šargarepa, đumbir"},
+  {"naziv": "Vitaminska bomba", "cena": 420, "opis": "pomorandža, grejp, limun, ananas"},
+  {"naziv": "Super detox", "cena": 440, "opis": "cvekla, ananas, jabuka, pomorandža, šargarepa, đumbir"},
+  {"naziv": "Smoothie", "cena": 340, "opis": "3 po izboru: banana, jabuka, malina, šumski mix, ananas"},
+  {"naziv": "Freezer", "cena": 250, "opis": "jagoda, malina, tropical, breskva, borovnica, lubenica"}
+ ]},
+
+{"id": "sejkovi", "naziv": "Šejkovi", "doba": "dan",
+ "stavke": [
+  {"naziv": "Milk šejk", "cena": 350, "opis": "Plazma, Kinder Bueno, Ferrero, Nutella, pistać"},
+  {"naziv": "Proteinski šejk", "cena": 290, "opis": "čokolada, vanila, jagoda"}
+ ]},
+
+{"id": "kroasani", "naziv": "Kroasani", "doba": "dan",
+ "stavke": [
+  {"naziv": "Kroasan slatki", "cena": 210, "opis": "Nutella, pistać, Kinder Bueno ili Ferrero Rocher", "slika": "kroasan-slatki", "boja": "#d9b98a"},
+  {"naziv": "Kroasan slani", "cena": 250, "opis": "njeguški pršut, rukola, kačkavalj", "slika": "kroasan-slani", "boja": "#d9b98a"}
+ ]},
+
+{"id": "kase", "naziv": "Ovsene kaše", "doba": "dan", "opis": "Sa grčkim jogurtom, osim posne kaše i kaše na vodi.",
+ "stavke": [
+  {"naziv": "Protein Oats", "cena": 490, "opis": "whey protein, banana, borovnice, kikiriki puter, orašasti plodovi", "slika": "protein-oats", "boja": "#d9b98a"},
+  {"naziv": "Pistachio Dream", "cena": 490, "opis": "krem od pistaća, malina, borovnica, seckani pistaći, bela čokolada", "slika": "pistachio-dream", "boja": "#d9b98a"},
+  {"naziv": "Berry Cheesecake", "cena": 450, "opis": "šumsko voće, Plazma, voćni preliv", "slika": "berry-cheesecake", "boja": "#d9b98a"},
+  {"naziv": "Bueno Oats", "cena": 450, "opis": "lešnik krema, banana, Kinder Bueno, lešnik", "slika": "bueno-oats", "boja": "#d9b98a"},
+  {"naziv": "Peanut Banana", "cena": 390, "opis": "banana, kikiriki puter, crna čokolada, kikiriki", "slika": "peanut-banana", "boja": "#d9b98a"},
+  {"naziv": "Apple Cinnamon", "cena": 390, "opis": "jabuka, cimet, orasi, med, granola", "slika": "apple-cinnamon", "boja": "#d9b98a"},
+  {"naziv": "Čokoladni kranč", "cena": 390, "opis": "grčki jogurt, čokoladni musli, sezonsko voće", "slika": "cokoladni-kranc", "boja": "#d9b98a"},
+  {"naziv": "Voćni kranč", "cena": 390, "opis": "grčki jogurt, voćni musli, sezonsko voće", "slika": "vocni-kranc", "boja": "#d9b98a"},
+  {"naziv": "Posna kaša", "cena": 390, "opis": "bademovo mleko, med, čia, voće, kikiriki puter", "slika": "posna-kasa", "boja": "#d9b98a", "oznaka": "posno"},
+  {"naziv": "Kaša na vodi", "cena": 340, "opis": "med, voće, čia", "slika": "kasa-na-vodi", "boja": "#d9b98a"},
+  {"naziv": "Proteinska ovsena kaša", "cena": 390, "boja": "#d9b98a"}
+ ]},
+
+{"id": "slatko", "naziv": "Slatko", "doba": "dan",
+ "stavke": [
+  {"naziv": "Voćni kup", "cena": 420, "opis": "sezonsko voće, kugla sladoleda, šlag", "slika": "vocni-kup", "boja": "#d9b98a"},
+  {"naziv": "Sladoled", "cena": 150, "opis": "kugla: vanila, čokolada, jagoda, pistać, Plazma, stracciatella", "slika": "sladoled", "boja": "#d9b98a"}
+ ]},
+
+{"id": "sokovi", "naziv": "Sokovi & vode", "doba": "oba",
+ "stavke": [
+  {"naziv": "Coca-Cola, Zero", "cena": 240, "mera": "0,25"},
+  {"naziv": "Fanta, Sprite", "cena": 240, "mera": "0,25"},
+  {"naziv": "Schweppes", "cena": 240, "mera": "0,25", "opis": "Bitter Lemon, Tonic"},
+  {"naziv": "Cockta", "cena": 240, "mera": "0,275"},
+  {"naziv": "Orangina, Red Orange", "cena": 290, "mera": "0,25"},
+  {"naziv": "Next", "cena": 240, "mera": "0,2", "opis": "breskva, jagoda, jabuka, narandža, borovnica, šumsko voće"},
+  {"naziv": "Ice tea breskva", "cena": 240, "mera": "0,25"},
+  {"naziv": "Kvas", "cena": 240, "mera": "0,25"},
+  {"naziv": "Cedevita", "cena": 230},
+  {"naziv": "Rosa", "cena": 180, "mera": "0,33", "opis": "gazirana ili negazirana"},
+  {"naziv": "Römerquelle", "cena": 240, "mera": "0,33"},
+  {"naziv": "Red Bull", "cena": 350, "mera": "0,25"},
+  {"naziv": "Ultra Energy", "cena": 250}
+ ]}
+]}
