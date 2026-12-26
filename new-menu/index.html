@@ -8,9 +8,9 @@
 <meta name="description" content="Meni Vibe Café &amp; Cocktails, Mutapova 19, Čačak. Kokteli, kafa, ovsene kaše, sokovi, pivo i vino sa cenama.">
 <meta name="robots" content="noindex"> <!-- probna verzija: skloni kad pređe na glavnu adresu -->
 <meta name="theme-color" content="#24272e">
-<link rel="icon" href="/new-menu/img/favicon.png">
-<link rel="preload" href="/new-menu/fontovi/uska-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/new-menu/meni.json" as="fetch" crossorigin>
+<link rel="icon" href="/img/favicon.png">
+<link rel="preload" href="/fontovi/uska-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/meni.json" as="fetch" crossorigin>
 <script>
   // Dan ili noć: izbor gosta, inače po satu u Čačku (7 do 17h je dan). Isti ključ kao na sajtu.
   (function () {
@@ -24,10 +24,10 @@
   })();
 </script>
 <style>
-  @font-face{font-family:Uska;src:url(/new-menu/fontovi/uska-latin.woff2) format('woff2');font-weight:1 1000;font-display:swap}
-  @font-face{font-family:Uska;src:url(/new-menu/fontovi/uska-latin-ext.woff2) format('woff2');font-weight:1 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
-  @font-face{font-family:Tekst;src:url(/new-menu/fontovi/tekst-latin.woff2) format('woff2');font-weight:1 1000;font-display:swap}
-  @font-face{font-family:Tekst;src:url(/new-menu/fontovi/tekst-latin-ext.woff2) format('woff2');font-weight:1 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+  @font-face{font-family:Uska;src:url(/fontovi/uska-latin.woff2) format('woff2');font-weight:1 1000;font-display:swap}
+  @font-face{font-family:Uska;src:url(/fontovi/uska-latin-ext.woff2) format('woff2');font-weight:1 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+  @font-face{font-family:Tekst;src:url(/fontovi/tekst-latin.woff2) format('woff2');font-weight:1 1000;font-display:swap}
+  @font-face{font-family:Tekst;src:url(/fontovi/tekst-latin-ext.woff2) format('woff2');font-weight:1 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
   @property --sjaj{syntax:'<color>';inherits:true;initial-value:#d9b96e}
   :root{--uska:Uska,'Arial Narrow',sans-serif;--tekst:Tekst,system-ui,sans-serif;--mirno:cubic-bezier(.2,.7,.2,1);--cvet:#b3203a}
   html[data-mode=noc]{--bg:#24272e;--bina:#1a1c23;--ink:#f6f1e6;--tise:#b4b2ae;--linija:#d9b96e;--akt:#d9b96e;--akt-ink:#17130a;--oznaka:#a9dcea;--slika:#1a1c23;color-scheme:dark}
@@ -35,7 +35,7 @@
   *{box-sizing:border-box;margin:0;padding:0;min-width:0}
   html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
   body{background:var(--bg);color:var(--ink);font:17px/1.45 var(--tekst);-webkit-font-smoothing:antialiased;overflow-x:clip}
-  html[data-mode=noc] body{background:var(--bg) url(/new-menu/img/skriljac.webp) 50% 0/900px}
+  html[data-mode=noc] body{background:var(--bg) url(/img/skriljac.webp) 50% 0/900px}
   button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
   img{display:block;max-width:100%}a{color:inherit}ul{list-style:none}
   .omot{max-width:1180px;margin:0 auto;padding:0 20px}
@@ -52,7 +52,7 @@
 <style>
   .bina{position:relative;background:var(--bina);overflow:hidden;--sjaj:#d9b96e;transition:--sjaj .7s var(--mirno);--info:146px}
   html[data-mode=dan] .bina{--info:118px}
-  html[data-mode=noc] .bina{background:var(--bina) url(/new-menu/img/skriljac.webp) 50% 0/900px;}
+  html[data-mode=noc] .bina{background:var(--bina) url(/img/skriljac.webp) 50% 0/900px;}
   html[data-mode=noc] .bina::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,17,23,.62),rgba(16,17,23,.28));z-index:0}
   html[data-mode=noc] .bina::before{content:"";position:absolute;z-index:1;inset:0 0 var(--info);background:radial-gradient(ellipse 340px 300px at 50% 72%,color-mix(in srgb,var(--sjaj) 62%,transparent),color-mix(in srgb,var(--sjaj) 20%,transparent) 55%,transparent 100%)}
   .vrh{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:14px 20px 0;max-width:1220px;margin:0 auto}
@@ -237,7 +237,7 @@ let kat = [], stavke = [], sad = -1;
 
 // Slike snimljene u lokalu (pravougaone); sve ostale su isečene i stoje slobodno.
 const FOTO = new Set(['violet-royale', 'velvet-cherry', 'serbian-spritz', 'pistac-kafa', 'latte-karamela', 'domaca-kafa', 'kuvano-vino', 'kakao', 'limunada', 'ice-tea', 'kroasan-slatki', 'kroasan-slani', 'sladoled', 'posna-kasa', 'kasa-na-vodi', 'cokoladni-kranc', 'vocni-kranc']);
-const slika = (s, mala) => `<img src="/new-menu/img/${mala ? 'm/' : ''}${esc(s.slika)}.webp" class="${FOTO.has(s.slika) ? 'foto' : ''}" alt="${mala ? '' : esc(s.naziv)}" loading="lazy" decoding="async" draggable="false">`;
+const slika = (s, mala) => `<img src="/img/${mala ? 'm/' : ''}${esc(s.slika)}.webp" class="${FOTO.has(s.slika) ? 'foto' : ''}" alt="${mala ? '' : esc(s.naziv)}" loading="lazy" decoding="async" draggable="false">`;
 const ozn = (s) => s.oznaka ? `<span class="ozn">${esc(s.oznaka)}</span>` : '';
 
 // ---------- bina: danju doručak i kafa, uveče kokteli ----------
@@ -334,7 +334,7 @@ $('#mode').onclick = (e) => {
   t.finished.finally(() => html.classList.remove('vt'));
 };
 
-fetch('/new-menu/meni.json').then((r) => r.json()).then((d) => {
+fetch('/meni.json').then((r) => r.json()).then((d) => {
   kat = d.kategorije; stavke = kat.flatMap((k) => k.stavke.map((s) => Object.assign(s, { kat: k }))); stavke.forEach((s, i) => { s.i = i; s.trag = ravno([s.naziv, s.opis, s.ukus, s.oznaka, s.kat.naziv].filter(Boolean).join(' ')); });
   setMode(mode());
   if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();

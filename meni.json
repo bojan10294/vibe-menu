@@ -4,7 +4,7 @@
  "stavke": [
   {"naziv": "Vibe", "cena": 740, "opis": "pink džin, pire od manga, limun, sveža nana", "ukus": "egzotičan, tropski, osvežavajući", "slika": "vibe", "boja": "#ff5f00", "oznaka": "nosi naše ime"},
   {"naziv": "French Kiss", "cena": 650, "opis": "rum, apsint, pire od maline, limun, angostura", "ukus": "intenzivan, voćni, tajanstven", "slika": "french-kiss", "boja": "#a3141f"},
-  {"naziv": "Calypso", "cena": 650, "opis": "vodka, Aperol, ananas, pire od marakuje, limun", "ukus": "tropski, sladak, zabavan", "slika": "calypso", "boja": "#ec7a3c"},
+  {"naziv": "Calypso", "cena": 650, "opis": "vodka, Aperol, ananas, pire od marakuje, limun, šećerni sirup", "ukus": "tropski, sladak, zabavan", "slika": "calypso", "boja": "#ec7a3c"},
   {"naziv": "Cartel", "cena": 740, "opis": "Jägermeister, Amaretto Disaronno, ceđena pomorandža i limun", "ukus": "biljni, slatko-kiseo, bogat", "slika": "cartel", "boja": "#c2752b"},
   {"naziv": "Gin & Grape", "cena": 620, "opis": "džin, sveže grožđe, zova, limun", "ukus": "svež, floralan, voćni", "slika": "gin-grape", "boja": "#cfca4e"},
   {"naziv": "Premium Tiki", "cena": 820, "opis": "rum, amaretto, triple sec, pire od manga, ananas, limun", "slika": "premium-tiki", "boja": "#c23f97"},
@@ -32,15 +32,15 @@
   {"naziv": "Moscow Mule", "cena": 620, "opis": "vodka, ginger beer, limeta, nana, u bakarnoj šolji", "ukus": "pikantan, svež, citrusan", "slika": "moscow-mule", "boja": "#d07a50"},
   {"naziv": "Margarita", "cena": 620, "opis": "tekila, triple sec, limeta", "ukus": "oštar, citrusan, klasičan", "slika": "margarita", "boja": "#c6cdaa"},
   {"naziv": "Paloma", "cena": 590, "opis": "tekila, limeta, pink grejpfrut soda", "ukus": "citrusan, osvežavajući", "slika": "paloma", "boja": "#ea8450"},
-  {"naziv": "Whiskey Sour", "cena": 650, "opis": "burbon, limun, angostura", "ukus": "citrusan, kremast", "slika": "whiskey-sour", "boja": "#bd8a12"},
-  {"naziv": "Amaretto Sour", "cena": 620, "opis": "Amaretto Disaronno, limun, biter", "ukus": "slatko-kiseo, orašast, kremast", "slika": "amaretto-sour", "boja": "#b06c12"},
+  {"naziv": "Whiskey Sour", "cena": 650, "opis": "burbon, limun, šećerni sirup, angostura", "ukus": "citrusan, kremast", "slika": "whiskey-sour", "boja": "#bd8a12"},
+  {"naziv": "Amaretto Sour", "cena": 620, "opis": "Amaretto Disaronno, limun, šećerni sirup, biter", "ukus": "slatko-kiseo, orašast, kremast", "slika": "amaretto-sour", "boja": "#b06c12"},
   {"naziv": "Clover Club", "cena": 650, "opis": "džin, pire od maline, limun", "ukus": "voćni, kiseo, svilenkast", "slika": "clover-club", "boja": "#b02a55"},
   {"naziv": "Long Island", "cena": 720, "opis": "vodka, džin, tekila, rum, triple sec, limun, Coca-Cola", "ukus": "snažan, citrusan, legendaran", "slika": "long-island", "boja": "#a8551e"}
  ]},
 
 {"id": "classic", "naziv": "Classic & elegant", "doba": "noc",
  "stavke": [
-  {"naziv": "Espresso Martini", "cena": 650, "opis": "vodka, Kahlúa, espresso", "ukus": "kremast, bogat, energetski", "slika": "espresso-martini", "boja": "#c08a4e"},
+  {"naziv": "Espresso Martini", "cena": 650, "opis": "vodka, Kahlúa, espresso, šećerni sirup", "ukus": "kremast, bogat, energetski", "slika": "espresso-martini", "boja": "#c08a4e"},
   {"naziv": "Negroni", "cena": 650, "opis": "džin, Campari, slatki vermut", "ukus": "gorak, snažan, klasičan", "slika": "negroni", "boja": "#c2521a"},
   {"naziv": "Boulevardier", "cena": 650, "opis": "burbon, Campari, slatki vermut", "ukus": "snažan, gorak, kompleksan", "slika": "boulevardier", "boja": "#b8451a"},
   {"naziv": "Old Fashioned", "cena": 690, "opis": "burbon, demerara sirup, angostura", "ukus": "bogat, začinjen, moćan", "slika": "old-fashioned", "boja": "#d08c14"}
@@ -89,8 +89,7 @@
 {"id": "bez", "naziv": "Bez alkohola", "doba": "oba",
  "stavke": [
   {"naziv": "Virgin Mojito", "cena": 540, "opis": "sveža nana, limeta, šećerni sirup, soda voda", "ukus": "svež, citrusan, bezalkoholni", "slika": "virgin-mojito", "boja": "#b9b83a"},
-  {"naziv": "Tropical Breeze", "cena": 540, "opis": "ananas, pomorandža, limun, kisela voda", "boja": "#ff8a00"},
-  {"naziv": "Vibe Fresh", "cena": 380, "opis": "ceđena pomorandža, jabuka, šargarepa", "boja": "#ff6a00"}
+  {"naziv": "Tropical Breeze", "cena": 540, "opis": "ananas, pomorandža, limun, kisela voda", "boja": "#ff8a00"}
  ]},
 
 {"id": "kafa", "naziv": "Kafa", "doba": "dan", "dodaci": {"naziv": "Dodaci", "cena": 70, "stavke": ["mleko", "ovseno mleko", "bademovo mleko", "šlag"]},
@@ -128,6 +127,7 @@
   {"naziv": "Ceđena pomorandža", "cena": 340},
   {"naziv": "Ceđeni grejp", "cena": 360},
   {"naziv": "Ceđeni mix", "cena": 340, "opis": "pomorandža, grejp, limun"},
+  {"naziv": "Vibe Fresh", "cena": 380, "opis": "ceđena pomorandža, jabuka, šargarepa"},
   {"naziv": "Immuno elixir", "cena": 420, "opis": "jabuka, pomorandža, šargarepa, đumbir"},
   {"naziv": "Vitaminska bomba", "cena": 420, "opis": "pomorandža, grejp, limun, ananas"},
   {"naziv": "Super detox", "cena": 440, "opis": "cvekla, ananas, jabuka, pomorandža, šargarepa, đumbir"},

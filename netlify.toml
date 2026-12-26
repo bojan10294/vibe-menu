@@ -1,0 +1,25 @@
+# Digitalni meni Vibe Café & Cocktails. Bez build komande.
+[build]
+  publish = "."
+  command = ""
+
+# probna adresa sada vodi na glavnu
+[[redirects]]
+  from = "/new-menu-2"
+  to = "/"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/new-menu-2/*"
+  to = "/"
+  status = 302
+  force = true
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/fontovi/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
