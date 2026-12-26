@@ -1,215 +1,117 @@
 <!DOCTYPE html>
-<html lang="sr" data-mode="noc">
+<html lang="sr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vibe pošta, meni</title>
+<title>Vibe meni</title>
 <meta name="description" content="Meni Vibe Café &amp; Cocktails, Mutapova 19, Čačak. Kokteli, kafa, ovsene kaše, sokovi, pivo i vino sa cenama.">
 <meta name="robots" content="noindex"> <!-- probna verzija: skloni kad pređe na glavnu adresu -->
-<meta name="theme-color" content="#141e4a">
+<meta name="theme-color" content="#fbfcfb">
 <link rel="icon" href="/new-menu/img/favicon.png">
 <link rel="preload" href="/new-menu-2/fontovi/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Cene, opisi i slike su zajednički sa prvim predlogom: /new-menu/meni.json i /new-menu/img -->
-<script>
-  (function () {
-    var m = null;
-    try { m = localStorage.getItem('vibe-mode'); } catch (e) {}
-    if (m !== 'dan' && m !== 'noc') {
-      var h = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Europe/Belgrade' }).format(new Date()));
-      m = h >= 7 && h < 17 ? 'dan' : 'noc';
-    }
-    document.documentElement.dataset.mode = m;
-  })();
-</script>
 <style>
   @font-face{font-family:Archivo;src:url(/new-menu-2/fontovi/archivo-latin.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
   @font-face{font-family:Archivo;src:url(/new-menu-2/fontovi/archivo-latin-ext.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-017F}
-  @font-face{font-family:Kalam;src:url(/new-menu-2/fontovi/kalam-latin.woff2) format('woff2');font-display:swap}
-  @font-face{font-family:Kalam;src:url(/new-menu-2/fontovi/kalam-latin-ext.woff2) format('woff2');font-display:swap;unicode-range:U+0100-017F}
-  :root{--tekst:Archivo,system-ui,sans-serif;--ruka:Kalam,'Segoe Print',cursive;--plava:#1f3fa6;--crvena:#d3243c;--mast:#111d4a;
-    --rub:repeating-linear-gradient(-45deg,var(--crvena) 0 12px,var(--hart) 12px 22px,var(--plava) 22px 34px,var(--hart) 34px 44px)}
-  html[data-mode=dan]{--sto:#7ed0c5;--ink:#111d4a;--tise:#1d3a5a;--hart:#fdfdfa;--acc:#1f3fa6;color-scheme:light}
-  html[data-mode=noc]{--sto:#141e4a;--ink:#f3f1e8;--tise:#bcc4e4;--hart:#f1efe6;--acc:#f1efe6;color-scheme:dark}
+  :root{--bg:#fbfcfb;--ink:#16191c;--tise:#5a6462;--linija:#dde4e2;--plocica:#e8efed;--akcent:#11706a;color-scheme:light}
   *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-  html{scroll-behavior:smooth;scroll-padding-top:18px;-webkit-text-size-adjust:100%}
-  body{background:var(--sto);color:var(--ink);font:16px/1.42 var(--tekst);-webkit-font-smoothing:antialiased;overflow-x:clip}
-  html[data-mode=dan] body{background:var(--sto) url(/new-menu-2/sto-dan.webp) 50% 0/760px}
-  html[data-mode=noc] body{background:var(--sto) url(/new-menu-2/sto-noc.webp) 50% 0/760px}
+  html{scroll-behavior:smooth;scroll-padding-top:66px;-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font:16px/1.4 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
   button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
   img{display:block;max-width:100%}a{color:inherit}ul{list-style:none}
-  .omot{max-width:1160px;margin:0 auto;padding:0 16px}
-  :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-  h1,h2,h3{font-stretch:125%;font-weight:800;letter-spacing:-.025em;line-height:1}
-  ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-  html.vt *,html.vt *::before{transition:none!important}
+  .omot{max-width:1080px;margin:0 auto;padding:0 18px}
+  :focus-visible{outline:2px solid var(--akcent);outline-offset:3px}
+  h2{font-size:clamp(27px,7.4vw,36px);font-weight:700;letter-spacing:-.025em;line-height:1.08}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+  .znak{display:block;padding-top:22px;padding-bottom:14px}
+  .znak svg{display:block;width:124px;fill:currentColor}
+
+  /* podkategorije: ostaju pri vrhu dok gost skroluje */
+  .pod{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--linija)}
+  .pod nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;max-width:1080px;margin:0 auto;padding:0 18px}
+  .pod nav::-webkit-scrollbar{display:none}
+  .pod a{flex:none;display:flex;align-items:center;height:50px;font-size:16px;font-weight:550;color:var(--tise);text-decoration:none;box-shadow:inset 0 0 0 var(--akcent);transition:box-shadow .2s,color .2s}
+  .pod a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--akcent)}
+
+  main.omot{min-height:80vh;padding-bottom:56px}
+  .sek{padding-top:34px}
+  .sek .uz{color:var(--tise);margin-top:6px;max-width:48ch}
+  .mreza{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;margin-top:18px}
+  .pice{display:block;width:100%;text-align:left}
+  .pl{position:relative;display:block;aspect-ratio:1/1.08;background:var(--plocica);border-radius:10px;overflow:hidden}
+  .pl img,.pl svg{position:absolute;left:10%;top:9%;width:80%;height:83%;max-width:none;object-fit:contain;object-position:50% 100%}
+  .pl img.foto{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+  .pl img.zdela{left:7%;top:10%;width:86%;height:80%;object-position:50% 50%}
+  .n{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:11px;line-height:1.2}
+  .n span{font-size:17px;font-weight:650;letter-spacing:-.012em}
+  .n b{flex:none;font-size:17px;font-weight:650}
+  .pice p,.st p{color:var(--tise);font-size:15px;line-height:1.36;margin-top:4px}
+  .ozn{display:block;color:var(--akcent);font-size:14.5px;font-weight:600;margin-top:3px}
+  .mreza li:first-child:nth-last-child(odd){grid-column:1/-1}
+  .mreza li:first-child:nth-last-child(odd) .pl{aspect-ratio:1/.6}
+
+  .lista{margin-top:12px}
+  .mreza+.lista{margin-top:22px;border-top:1px solid var(--linija)}
+  .st{padding:12px 0;border-bottom:1px solid var(--linija);break-inside:avoid}
+  .st .n{margin:0}
+  .st small{font-size:14.5px;font-weight:400;color:var(--tise);letter-spacing:0;margin-left:6px;white-space:nowrap}
+  .st p{padding-right:56px}
+  .st.dod span{color:var(--akcent)}.st.dod b{color:var(--akcent)}
+  @media(min-width:760px){.mreza{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px}.mreza li:first-child:nth-last-child(odd){grid-column:auto}.mreza li:first-child:nth-last-child(odd) .pl{aspect-ratio:1/1.08}.lista{columns:2;column-gap:48px}.sek{padding-top:48px}}
+
+  footer{border-top:1px solid var(--linija);padding:32px 0 116px;color:var(--tise);font-size:15px}
+  footer .omot{display:grid;gap:14px}
+  footer strong{color:var(--ink);font-size:17px;font-weight:650;line-height:1.35}
+  footer a{color:var(--akcent);font-weight:600}footer p{max-width:56ch}
+  .rez{justify-self:start;display:flex;align-items:center;height:48px;padding:0 20px;border:1.5px solid var(--akcent);border-radius:10px;text-decoration:none;font-size:16px}
+
+  /* glavne kategorije: dole, na dohvat palca */
+  .traka{position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--linija);box-shadow:0 -4px 18px rgba(22,25,28,.07);padding-bottom:env(safe-area-inset-bottom)}
+  .traka div{display:flex;gap:2px;max-width:600px;margin:0 auto;padding:8px}
+  .traka button{flex:1 1 auto;height:50px;padding:0 9px;border-radius:10px;font-weight:650;font-size:16px;letter-spacing:-.012em;white-space:nowrap;transition:background .2s,color .2s}
+  .traka button[aria-selected=true]{background:var(--akcent);color:#fff}
+  .traka .lupa{flex:0 0 48px;display:grid;place-items:center;padding:0}
+  .traka svg{width:22px;height:22px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round}
+  .traka :focus-visible{outline-offset:-3px}
+
+  dialog{border:0;padding:0;max-width:none;max-height:none;background:var(--bg);color:var(--ink)}
+  dialog::backdrop{background:rgba(22,25,28,.5)}
+  #vel{margin:auto auto 0;width:min(100%,460px);border-radius:16px 16px 0 0;padding:16px 16px calc(28px + env(safe-area-inset-bottom))}
+  #vel[open]{animation:gore .26s ease-out}@keyframes gore{from{transform:translateY(28px);opacity:0}}
+  #vel .pl{aspect-ratio:auto;height:min(50dvh,400px)}
+  #vel .n{margin-top:18px}#vel .n span,#vel .n b{font-size:25px;font-weight:700;letter-spacing:-.025em}
+  #vel p{margin-top:6px;color:var(--tise);font-size:17px}
+  #vel .x{position:absolute;right:26px;top:26px;width:46px;height:46px;display:grid;place-items:center;background:var(--bg);border-radius:50%;z-index:2}
+  .x svg{width:19px;height:19px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+  @media(min-width:700px){#vel{margin:auto;border-radius:16px}}
+  #tr{width:100%;height:100dvh;margin:0;overflow:auto}
+  #tr form{position:sticky;top:0;background:var(--bg);z-index:1;display:flex;align-items:center;gap:8px;padding:12px 18px;max-width:720px;margin:0 auto;border-bottom:1px solid var(--linija)}
+  #tr input{flex:1;height:48px;border:0;background:none;font-size:19px;border-radius:0;outline:0}
+  #tr input::placeholder{color:var(--tise);opacity:1}#tr input::-webkit-search-cancel-button{display:none}
+  #tr form button{height:48px;padding:0 4px 0 10px;font-weight:600;color:var(--akcent)}
+  #tr .nadj{max-width:720px;margin:0 auto;padding:0 18px 40px}#tr .nema{padding-top:22px;color:var(--tise);font-size:17px;max-width:36ch}
 </style>
 </head>
 <body>
-
-<style>
-  .vrh{display:flex;align-items:center;justify-content:space-between;padding-top:14px}
-  .vrh svg.znak{width:112px;fill:currentColor;display:block}
-  .mode{--p:1;--t:.75s;position:relative;flex:none;width:108px;height:44px;border:0;padding:0;border-radius:99px;overflow:hidden;cursor:pointer;background:linear-gradient(180deg,#0f6d6b,#1b8883 60%,#3fa79c);box-shadow:inset 0 2px 5px rgba(0,0,0,.35),0 0 0 1px color-mix(in srgb,var(--ink) 16%,transparent);touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;view-transition-name:mode}
-  html[data-mode=dan] .mode{--p:0}
-  .mode.drag{--t:0s}
-  .mode:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-  .mode i,.mode svg,.mode b{position:absolute;pointer-events:none;transition:transform var(--t) cubic-bezier(.5,0,.15,1),opacity var(--t) ease}
-  .mode .sky{inset:0;opacity:var(--p);background:linear-gradient(180deg,#090b22,#1b2050 70%,#3a2a63)}
-  .mode .cl{left:0;top:0;width:108px;height:44px;transform:translateY(calc(var(--p)*34px))}
-  .mode .st{left:0;top:0;width:108px;height:44px;opacity:var(--p);transform:translateY(calc((1 - var(--p))*-26px))}
-  .mode .st path{transform-box:fill-box;transform-origin:center;animation:tw 2.8s ease-in-out infinite}
-  .mode .st path:nth-child(2n){animation-delay:-1.3s}.mode .st path:nth-child(3n){animation-delay:-2.1s}
-  @keyframes tw{50%{opacity:.35;transform:scale(.7)}}
-  .mode b{top:0;line-height:44px;font:700 13px/44px var(--tekst);color:#fff}
-  .mode .m-dan{right:18px;opacity:calc(1 - var(--p)*2);transform:translateX(calc(var(--p)*18px))}
-  .mode .m-noc{left:18px;opacity:calc(var(--p)*2 - 1);color:#f6e6b4;transform:translateX(calc((1 - var(--p))*-18px))}
-  .mode .knob{left:4px;top:4px;width:36px;height:36px;border-radius:50%;transform:translateX(calc(var(--p)*64px))}
-  .mode .knob::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 5px rgba(255,255,255,.13),0 0 0 11px rgba(255,255,255,.07),0 3px 8px rgba(0,0,0,.4)}
-  .mode .knob svg{inset:0;width:36px;height:36px}
-  .mode .sun{transform:rotate(calc(var(--p)*204deg))}
-  .mode .moon{opacity:var(--p);transform:rotate(calc((var(--p) - 1)*204deg))}
-  .mode:active .knob::before{box-shadow:0 0 0 7px rgba(255,255,255,.18),0 0 0 14px rgba(255,255,255,.08),0 3px 8px rgba(0,0,0,.4)}
-  ::view-transition-group(mode){animation:none;z-index:9}
-  ::view-transition-old(mode){display:none}
-  ::view-transition-new(mode){animation:none}
-  @media(prefers-reduced-motion:reduce){.mode{--t:0s}.mode .st path{animation:none}}
-
-  .stiglo{padding-top:22px}
-  .stiglo h1{font-size:clamp(40px,12.2vw,92px);letter-spacing:-.045em;line-height:.95}
-  .razgl{position:relative;background:var(--hart);color:var(--mast);padding:10px;margin-top:18px;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 14px 30px -10px rgba(8,16,48,.55),0 2px 5px rgba(8,16,48,.25);transform:rotate(-1.6deg);transform-origin:50% 100%}
-  .razgl::before{content:"";position:absolute;inset:0;background:var(--rub)}
-  .razgl .list{position:relative;background:var(--hart);display:grid;grid-template-columns:1.12fr 1fr;min-height:266px;padding:16px 14px 14px}
-  .razgl .poruka{font:400 clamp(21px,6.3vw,34px)/1.22 var(--ruka);color:var(--plava);align-self:center;padding-right:14px;text-wrap:balance}
-  .razgl .kome{border-left:1.5px solid #c9ccd8;padding-left:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;position:relative}
-  .razgl .kome .marka{width:92px;align-self:flex-end}
-  .razgl .adresa b{display:block;font-size:17px;font-weight:750;font-stretch:112%;letter-spacing:-.02em;line-height:1.12;border-bottom:1.5px solid #c9ccd8;padding-bottom:4px}
-  .razgl .adresa span{display:block;font-size:13.5px;line-height:1.3;color:#48506f;border-bottom:1.5px solid #c9ccd8;padding:5px 0}
-  .razgl .adresa span:last-child{font-size:17px;font-weight:750;color:var(--mast)}
-  .zig{position:absolute;top:2px;right:66px;width:94px;height:94px;fill:none;stroke:var(--mast);color:var(--mast);opacity:.78;mix-blend-mode:multiply;pointer-events:none;transform:rotate(-14deg)}
-  .zig text{fill:currentColor;stroke:none;font:700 10.6px var(--tekst);letter-spacing:.06em}
-  .zig .d{font-size:14px;letter-spacing:0}
-  .leti .razgl{animation:stize .62s cubic-bezier(.2,.8,.25,1)}
-  .leti .zig{animation:lupi .28s .5s cubic-bezier(.3,0,.2,1) backwards}
-  @keyframes stize{from{transform:translate(60vw,-30px) rotate(16deg);opacity:0}}
-  @keyframes lupi{from{transform:rotate(-14deg) scale(1.9);opacity:0}}
-  .druga{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 24px;margin:22px auto 0;background:var(--crvena);color:#fff;font-weight:700;font-stretch:112%;font-size:17px}
-  .druga:active{transform:translateY(2px)}
-  @media(min-width:820px){.stiglo{display:grid;grid-template-columns:1fr minmax(0,560px);gap:0 48px;align-items:center;padding-top:34px}.stiglo h1{grid-row:1;align-self:end}.stiglo .razgl{grid-column:2;grid-row:1/3;margin:0}.druga{margin:24px 0 0;align-self:start;justify-self:start}.razgl .list{min-height:310px;padding:22px}.razgl .kome .marka{width:124px}.zig{width:122px;height:122px;right:92px;top:6px}}
-
-  /* marka: papir sa perforacijom, polje u boji, vrednost u uglu */
-  .marka{--r:4.5px;display:block;width:100%;text-align:left;color:var(--mast);filter:drop-shadow(0 1px 1px rgba(8,16,48,.3)) drop-shadow(0 6px 8px rgba(8,16,48,.22))}
-  .papir{display:block;background:var(--hart);padding:11px;-webkit-mask:radial-gradient(50% 50%,#0000 68%,#000 72%) round var(--r) var(--r)/calc(2*var(--r)) calc(2*var(--r)),linear-gradient(#000 0 0) 50%/calc(100% - 2*var(--r)) calc(100% - 2*var(--r)) no-repeat;mask:radial-gradient(50% 50%,#0000 68%,#000 72%) round var(--r) var(--r)/calc(2*var(--r)) calc(2*var(--r)),linear-gradient(#000 0 0) 50%/calc(100% - 2*var(--r)) calc(100% - 2*var(--r)) no-repeat}
-  .polje{position:relative;display:block;aspect-ratio:1/1.12;background:var(--polje);overflow:hidden}
-  .polje img,.polje svg{position:absolute;left:8%;top:13%;width:84%;height:82%;max-width:none;object-fit:contain;object-position:50% 100%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-  .polje img.foto{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-  .polje img.zdela{left:5%;top:20%;width:90%;height:70%;object-position:50% 50%}
-  button.marka:hover img{transform:scale(1.04)}
-  .vred{position:absolute;left:0;top:0;background:var(--hart);padding:0 9px 7px 0;font-size:27px;font-weight:800;font-stretch:105%;letter-spacing:-.045em;line-height:1}
-  .marka .ime{display:block;font-size:15.5px;font-weight:750;font-stretch:112%;letter-spacing:-.025em;line-height:1.1;padding:10px 0 3px}
-  .pecat{position:absolute;right:7px;bottom:9px;border:2px solid var(--crvena);color:var(--crvena);background:var(--hart);font-size:12px;font-weight:750;line-height:1;padding:4px 6px;transform:rotate(-7deg)}
-  .razgl .marka{--r:3px;filter:none}.razgl .papir{padding:6px;background:#fff}.razgl .marka .papir{box-shadow:none}.razgl .vred{font-size:16px;padding:0 5px 3px 0;background:#fff}.razgl .marka .ime{display:none}.razgl .pecat{display:none}
-  .razgl .marka{filter:drop-shadow(0 0 1px rgba(8,16,48,.55))}
-</style>
-<header class="omot">
-  <div class="vrh"><svg class="znak" viewBox="0 0 476.5 98.75" role="img" aria-label="Vibe"><path fill-rule="evenodd" d="M374 88L374 97.75L475.8 97.5L475.5 88ZM374 44.5L374.2 54.25L475.8 53.75L475.8 44.75L475 44.25ZM374 0.75L374.2 10.5L475.8 10L475.2 0.5ZM202.2 1L202.8 10.5L320 10.75L326 13.25L329.8 16.75L332.5 21.75L333.5 26.75L333 32L330 38L324.8 42.5L317.8 44.5L202.2 44.5L202.2 97.75L318.8 97.75L323.8 96.75L329.8 94.25L334 91.25L338.8 86L342.8 76.5L342.8 65.25L339.8 57.75L332.5 49L337.2 44.25L341.2 37.5L343.2 30.25L343.2 24.5L341.8 18.25L339.5 13.75L336.8 10L330.2 4.5L326.2 2.5L318.2 0.5ZM212 55.25L318.5 54.75L325.8 57.25L330.5 61.75L333 67.25L333.2 74L331.2 79.75L328.2 83.5L322.5 87L317.8 88L212.5 88ZM162.2 0.5L161.8 97.5L171.8 98L171.8 0.75ZM131 0.5L119 0.75L70.5 71.25L77 81ZM0.75 0.5L0.5 1.25L65.75 97.75L72.25 88.25L12.75 1.25L12 0.5Z"/></svg>
-    <button class="mode" id="mode" type="button" role="switch" aria-checked="true" aria-label="Noćni prikaz">
-      <i class="sky"></i>
-      <svg class="cl" viewBox="0 0 108 44" fill="#fff" aria-hidden="true"><g opacity=".35"><circle cx="52" cy="46" r="11"/><circle cx="70" cy="43" r="9"/><circle cx="88" cy="44" r="13"/><circle cx="106" cy="38" r="13"/></g><g opacity=".9"><circle cx="44" cy="50" r="10"/><circle cx="60" cy="49" r="10"/><circle cx="78" cy="51" r="12"/><circle cx="96" cy="48" r="12"/><circle cx="110" cy="44" r="11"/></g></svg>
-      <svg class="st" viewBox="0 0 108 44" fill="#fff" aria-hidden="true"><path d="M12 6.8Q12 10 15.2 10Q12 10 12 13.2Q12 10 8.8 10Q12 10 12 6.8Z"/><path d="M30 5Q30 7 32 7Q30 7 30 9Q30 7 28 7Q30 7 30 5Z"/><path d="M52 8.4Q52 12 55.6 12Q52 12 52 15.6Q52 12 48.4 12Q52 12 52 8.4Z"/><path d="M60 27.6Q60 30 62.4 30Q60 30 60 32.4Q60 30 57.6 30Q60 30 60 27.6Z"/><path d="M40 34.8Q40 37 42.2 37Q40 37 40 39.2Q40 37 37.8 37Q40 37 40 34.8Z"/><path d="M17 34Q17 36 19 36Q17 36 17 38Q17 36 15 36Q17 36 17 34Z"/></svg>
-      <b class="m-dan" aria-hidden="true">Dan</b><b class="m-noc" aria-hidden="true">Noć</b>
-      <i class="knob"><svg class="sun" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#f7b500"/><circle cx="18" cy="18" r="15.6" fill="#fffbe2"/><g fill="#ffd23c"><path transform="rotate(0 18 18)" d="M18 16.4 14.1 7.3Q18 4.7 21.9 7.3Z"/><path transform="rotate(45 18 18)" d="M18 16.4 14.1 7.3Q18 4.7 21.9 7.3Z"/><path transform="rotate(90 18 18)" d="M18 16.4 14.1 7.3Q18 4.7 21.9 7.3Z"/><path transform="rotate(135 18 18)" d="M18 16.4 14.1 7.3Q18 4.7 21.9 7.3Z"/><path transform="rotate(180 18 18)" d="M18 16.4 14.1 7.3Q18 4.7 21.9 7.3Z"/><path transform="rotate(225 18 18)" d="M18 16.4 14.1 7.3Q18 4.7 21.9 7.3Z"/><path transform="rotate(270 18 18)" d="M18 16.4 14.1 7.3Q18 4.7 21.9 7.3Z"/><path transform="rotate(315 18 18)" d="M18 16.4 14.1 7.3Q18 4.7 21.9 7.3Z"/></g></svg><svg class="moon" viewBox="0 0 36 36" aria-hidden="true"><defs><radialGradient id="mg" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fffbe9"/><stop offset=".6" stop-color="#ecdcae"/><stop offset="1" stop-color="#b99a55"/></radialGradient></defs><circle cx="18" cy="18" r="18" fill="url(#mg)"/><g fill="#c9b27a" opacity=".75"><circle cx="12" cy="13" r="3.8"/><circle cx="23.5" cy="21" r="4.8"/><circle cx="13" cy="25.5" r="2.4"/><circle cx="23" cy="9" r="2"/></g></svg></i>
-    </button>
-  </div>
-  <section class="stiglo" id="stiglo" aria-live="polite">
-    <h1>Imaš poštu.</h1>
-    <div id="razgl"></div>
-    <button class="druga" id="druga" type="button">Izvuci drugu razglednicu</button>
-  </section>
-</header>
-
-<style>
-  main.omot{padding-top:44px;min-height:80vh}
-  .skok{display:flex;flex-wrap:wrap;gap:0 18px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;padding:3px 0}
-  .skok a{display:flex;align-items:center;min-height:44px;font-weight:650;font-size:16px;text-underline-offset:5px;text-decoration-thickness:1.5px}
-  .sek{padding-top:46px}
-  .sek h2{font-size:clamp(31px,8.6vw,54px);letter-spacing:-.04em}
-  .sek .uz{color:var(--tise);margin-top:8px;max-width:48ch}
-  .album{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px;margin-top:20px}
-  .album p{font-size:15px;line-height:1.34;color:var(--tise);margin:9px 4px 0 11px}
-  .album li:first-child:nth-last-child(odd){grid-column:1/-1}
-  .album li:first-child:nth-last-child(odd) .polje{aspect-ratio:1/.62}
-  .album li:first-child:nth-last-child(odd) .ime{font-size:20px}
-  .album li:first-child:nth-last-child(odd) .polje img:not(.foto){top:7%;height:88%}
-  @media(min-width:760px){.album{grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:34px 22px}.album li:first-child:nth-last-child(odd){grid-column:auto}.album li:first-child:nth-last-child(odd) .polje{aspect-ratio:1/1.12}.album li:first-child:nth-last-child(odd) .ime{font-size:15.5px}}
-  /* poštanski cenovnik */
-  .tarifa{position:relative;background:var(--hart);color:var(--mast);margin-top:24px;padding:24px 16px 14px;box-shadow:0 10px 22px -10px rgba(8,16,48,.5),0 1px 3px rgba(8,16,48,.25)}
-  .tarifa::before{content:"";position:absolute;inset:0 0 auto;height:9px;background:var(--rub)}
-  .st{padding:9px 0 10px;break-inside:avoid}
-  .st+.st{border-top:1px solid #cfd3df}
-  .st div{display:flex;align-items:baseline;gap:7px}
-  .st h3{font-size:16.5px;font-weight:720;font-stretch:108%;letter-spacing:-.02em;line-height:1.2}
-  .st small{flex:none;font-size:13.5px;color:#525a78}
-  .st i{flex:1 1 14px;min-width:14px;border-bottom:2px dotted #9aa1ba;transform:translateY(-3px)}
-  .st b{flex:none;font-size:20px;font-weight:800;letter-spacing:-.035em;line-height:1}
-  .st p{font-size:14.5px;line-height:1.35;color:#48506f;padding-right:52px;margin-top:2px}
-  .dod{display:flex;align-items:center;gap:14px;margin-top:12px;padding:12px;border:2px solid var(--plava);color:var(--plava)}
-  .dod h3{font-size:17px}.dod span{flex:1;font-size:15px;line-height:1.3}.dod b{font-size:22px;letter-spacing:-.035em}
-  @media(min-width:820px){.tarifa ul{columns:2;column-gap:48px}.tarifa{padding:32px 28px 20px}.st:first-child{padding-top:9px}}
-  .crt{stroke-linecap:round;stroke-linejoin:round}
-
-  .dno{margin-top:72px;background:var(--hart);color:var(--mast)}
-  .dno::before{content:"";display:block;height:16px;background:var(--rub)}
-  .dno .omot{display:grid;gap:26px;padding-top:36px;padding-bottom:116px}
-  .dno address{font-style:normal;font-size:clamp(25px,7.2vw,44px);font-weight:800;font-stretch:125%;letter-spacing:-.04em;line-height:1.08}
-  .dno p{max-width:52ch;color:#48506f}.dno a{color:var(--plava)}
-  .rez{justify-self:start;display:flex;align-items:center;height:54px;padding:0 24px;background:var(--plava);color:#fff!important;font-weight:700;font-stretch:112%;font-size:17px;text-decoration:none}
-
-  /* donja traka: na dohvat palca */
-  .traka{position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--hart);color:var(--mast);box-shadow:0 -6px 20px rgba(8,16,48,.28);padding-bottom:env(safe-area-inset-bottom)}
-  .traka::before{content:"";display:block;height:6px;background:var(--rub)}
-  .traka div{display:flex;max-width:640px;margin:0 auto;padding:6px}
-  .traka button{flex:1 1 auto;height:52px;padding:0 9px;font-weight:700;font-size:15.5px;letter-spacing:-.02em;white-space:nowrap}
-  .traka button[aria-selected=true]{background:var(--plava);color:#fff}
-  .traka .lupa{flex:0 0 50px;display:grid;place-items:center;padding:0}
-  .traka svg{width:23px;height:23px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round}
-  .traka :focus-visible{outline-color:var(--crvena);outline-offset:-3px}
-
-  dialog{border:0;padding:0;max-width:none;max-height:none;background:none;color:var(--mast)}
-  dialog::backdrop{background:rgba(8,13,38,.72)}
-  #vel{margin:auto;width:min(92vw,400px);overflow:visible}
-  #vel[open]{animation:pad .42s cubic-bezier(.2,.8,.25,1)}@keyframes pad{from{transform:rotate(7deg) scale(1.16);opacity:0}}
-  #vel .marka{--r:8px;filter:drop-shadow(0 16px 26px rgba(0,0,0,.45))}#vel .papir{padding:20px 20px 24px}
-  #vel .polje{aspect-ratio:auto;height:min(48dvh,370px)}#vel .vred{font-size:46px;padding:0 14px 11px 0}
-  #vel .ime{font-size:30px;min-height:0;padding-top:16px;font-stretch:125%;font-weight:800;letter-spacing:-.045em;line-height:1}
-  #vel p{margin-top:8px}#vel .ukus{font:400 20px/1.25 var(--ruka);color:var(--plava)}
-  #vel .x{position:absolute;right:28px;top:28px;width:48px;height:48px;display:grid;place-items:center;background:var(--hart);z-index:2}
-  .x svg{width:21px;height:21px;stroke:currentColor;stroke-width:3;stroke-linecap:round}
-  #tr{width:100%;height:100dvh;margin:0;background:var(--hart);overflow:auto}
-  #tr form{position:sticky;top:0;background:var(--hart);z-index:1;display:flex;align-items:center;gap:8px;padding:18px 16px 8px;max-width:760px;margin:0 auto}
-  #tr form::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:var(--rub)}
-  #tr input{flex:1;height:52px;border:0;border-bottom:3px solid var(--plava);background:none;font-size:20px;font-weight:600;border-radius:0;outline:0}
-  #tr input::placeholder{color:#5d6585;opacity:1;font-weight:450}#tr input::-webkit-search-cancel-button{display:none}
-  #tr form button{height:52px;padding:0 8px;font-weight:700}
-  #tr .rez2{max-width:760px;margin:0 auto;padding:8px 16px 40px}#tr .nema{padding-top:24px;font-size:18px;max-width:36ch}
-</style>
+<header class="omot"><h1 class="znak"><svg viewBox="0 0 476.5 98.75" role="img" aria-label="Vibe, meni"><path fill-rule="evenodd" d="M374 88L374 97.75L475.8 97.5L475.5 88ZM374 44.5L374.2 54.25L475.8 53.75L475.8 44.75L475 44.25ZM374 0.75L374.2 10.5L475.8 10L475.2 0.5ZM202.2 1L202.8 10.5L320 10.75L326 13.25L329.8 16.75L332.5 21.75L333.5 26.75L333 32L330 38L324.8 42.5L317.8 44.5L202.2 44.5L202.2 97.75L318.8 97.75L323.8 96.75L329.8 94.25L334 91.25L338.8 86L342.8 76.5L342.8 65.25L339.8 57.75L332.5 49L337.2 44.25L341.2 37.5L343.2 30.25L343.2 24.5L341.8 18.25L339.5 13.75L336.8 10L330.2 4.5L326.2 2.5L318.2 0.5ZM212 55.25L318.5 54.75L325.8 57.25L330.5 61.75L333 67.25L333.2 74L331.2 79.75L328.2 83.5L322.5 87L317.8 88L212.5 88ZM162.2 0.5L161.8 97.5L171.8 98L171.8 0.75ZM131 0.5L119 0.75L70.5 71.25L77 81ZM0.75 0.5L0.5 1.25L65.75 97.75L72.25 88.25L12.75 1.25L12 0.5Z"/></svg></h1></header>
+<div class="pod"><nav id="pod" aria-label="Podkategorije"></nav></div>
 <main class="omot" id="meni"></main>
-
-<footer class="dno"><div class="omot">
-  <address>Vibe Café &amp; Cocktails<br>Mutapova 19<br>32000 Čačak</address>
+<footer><div class="omot">
+  <strong>Vibe Café &amp; Cocktails<br>Mutapova 19, Čačak</strong>
+  <p>Cene su u dinarima. Za alergene i sastojke pitaj osoblje. Alkohol služimo samo punoletnima.</p>
   <a class="rez" href="https://rezervacije.vibe-cafe.rs">Rezerviši sto</a>
-  <p>Cene su u dinarima. Za alergene i sastojke pitaj osoblje. Alkohol služimo samo punoletnima. Instagram: <a href="https://www.instagram.com/vibe_cafe_cocktails/">@vibe_cafe_cocktails</a></p>
+  <p>Instagram: <a href="https://www.instagram.com/vibe_cafe_cocktails/">@vibe_cafe_cocktails</a></p>
 </div></footer>
-<nav class="traka" aria-label="Meni"><div id="tabovi" role="tablist"></div></nav>
+<nav class="traka" aria-label="Glavne kategorije"><div id="tabovi" role="tablist"></div></nav>
 <dialog id="vel" aria-label="Detalji"></dialog>
-<dialog id="tr" aria-label="Pretraga"><form role="search"><input id="upit" type="search" placeholder="Piće ili sastojak" aria-label="Pretraga menija" autocomplete="off" enterkeyhint="search"><button type="button" id="zatvori">Zatvori</button></form><div class="rez2" id="nadjeno" aria-live="polite"></div></dialog>
+<dialog id="tr" aria-label="Pretraga"><form role="search"><input id="upit" type="search" placeholder="Piće ili sastojak" aria-label="Pretraga menija" autocomplete="off" enterkeyhint="search"><button type="button" id="zatvori">Zatvori</button></form><div class="nadj" id="nadjeno" aria-live="polite"></div></dialog>
 
 <script>
 {
 const $ = (s, o = document) => o.querySelector(s), $$ = (s, o = document) => [...o.querySelectorAll(s)];
-const html = document.documentElement, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const mode = () => html.dataset.mode, OSNOVA = '/new-menu/';
+const OSNOVA = '/new-menu/';
 
 const GRUPE = [
   { id: 'kokteli', naziv: 'Kokteli', sek: ['signature', 'special', 'spritz', 'sour', 'classic', 'bez'] },
@@ -217,45 +119,38 @@ const GRUPE = [
   { id: 'hrana', naziv: 'Hrana', sek: ['kroasani', 'kase', 'slatko'] },
   { id: 'pica', naziv: 'Pića', sek: ['pivo', 'vino', 'zestoko', 'sokovi'] },
 ];
-// Boja polja na marki: bira se tako da se piće vidi, ne da liči na njega.
-const POLJE = { vibe: '#a5d8ee', 'french-kiss': '#f7b9c6', calypso: '#0f6f73', cartel: '#f2b632', 'gin-grape': '#5d2f63', 'premium-tiki': '#f8d24e', cartier: '#2d4fbe', 'aperol-spritz': '#a9c6f5', 'hugo-spritz': '#ee6f5c', mojito: '#f5a9bb', 'moscow-mule': '#1d6b50', margarita: '#cf2f44', paloma: '#1b8f8c', 'whiskey-sour': '#6a3a78', 'amaretto-sour': '#2d4fbe', 'clover-club': '#f9d77c', 'long-island': '#a7dcc3', 'espresso-martini': '#ee6f5c', negroni: '#a5d8ee', boulevardier: '#f7c7a3', 'old-fashioned': '#2d4fbe', 'virgin-mojito': '#a5d8ee',
-  'La Rosa': '#2d4fbe', 'Desert Bloom': '#1d6b50', 'Tropical Breeze': '#1b8f8c', 'Vibe Fresh': '#a5d8ee', 'Proteinska ovsena kaša': '#f8d24e',
-  'protein-oats': '#f7b9c6', 'pistachio-dream': '#ee6f5c', 'berry-cheesecake': '#a7dcc3', 'bueno-oats': '#2d4fbe', 'peanut-banana': '#1b8f8c', 'apple-cinnamon': '#cf2f44', 'vocni-kup': '#a5d8ee' };
 const FOTO = new Set(['violet-royale', 'velvet-cherry', 'serbian-spritz', 'pistac-kafa', 'latte-karamela', 'domaca-kafa', 'kuvano-vino', 'kakao', 'limunada', 'ice-tea', 'kroasan-slatki', 'kroasan-slani', 'sladoled', 'posna-kasa', 'kasa-na-vodi', 'cokoladni-kranc', 'vocni-kranc']);
 const ZDELA = new Set(['protein-oats', 'pistachio-dream', 'berry-cheesecake', 'bueno-oats', 'peanut-banana', 'apple-cinnamon']);
-// Poruke sa čaša idu uz svoje piće, ostale se izvlače.
-const SVOJA = { vibe: 'Osmeh je obavezan, koktel je preporuka.', 'french-kiss': 'Najlepše priče počinju uz čašu.', 'gin-grape': 'Grickam nokte i za tobom žudim.', 'whiskey-sour': 'Zaljubiću se sutra.' };
-const PORUKE = { noc: ['Bez obaveza. Samo dobar vibe.', 'Sutra ćemo o tome.', 'Ne piši bivšem.', 'Loše odluke, dobar ukus.', 'Dođi malo bliže.', 'Nisam ja za svakoga.', 'Ne donosim odluke pre drugog koktela.', 'Imaš li plan za posle?', 'Izgleda da ćemo se opet videti.', 'Opasno dobro izgledaš.'], dan: ['Ne moraš ništa da kažeš. Samo uživaj.', 'Bez obaveza. Samo dobar vibe.', 'Izgleda da ćemo se opet videti.', 'Dođi malo bliže.'] };
-const DAN = ['pistac-kafa', 'limunada', 'kroasan-slani', 'ice-tea', 'kroasan-slatki', 'domaca-kafa', 'sladoled', 'pistachio-dream', 'vocni-kup'];
-
 let kat = {}, stavke = [], grupa = '';
 
-// ---------- marka ----------
-// Za pića bez fotografije: jednostavan crtež u boji pića.
+// Za stavke bez fotografije: tih crtež čaše ili činije u boji pića.
 const crtez = (s) => {
-  const b = esc(s.boja), k = 'stroke="#fdfdfa" stroke-width="3" fill="none"';
-  if (s.kat.id === 'kase') return `<svg class="crt" viewBox="0 0 120 120"><path d="M14 62h92c0 28-20 46-46 46S14 90 14 62z" fill="#3f8f8a"/><ellipse cx="60" cy="62" rx="46" ry="15" fill="#fdf3dd"/><g fill="${b}"><circle cx="44" cy="60" r="5"/><circle cx="60" cy="65" r="5"/><circle cx="76" cy="60" r="5"/><circle cx="58" cy="55" r="4"/></g></svg>`;
-  if (s.kat.id === 'bez') return `<svg class="crt" viewBox="0 0 120 150"><path d="m72 8-12 60" stroke="#fdfdfa" stroke-width="5"/><path d="M34 52h52l-6 90H40z" fill="${b}"/><path d="M30 34h60l-9 110H39z" ${k}/><circle cx="88" cy="36" r="15" fill="#f7b52c"/><circle cx="88" cy="36" r="10" fill="#fde3a0"/></svg>`;
-  return `<svg class="crt" viewBox="0 0 120 150"><path d="M19 38h82c-3 25-19 38-41 38S22 63 19 38z" fill="${b}"/><path d="M19 38h82c0 5-1 9-2 12H21c-1-3-2-7-2-12z" fill="#fff0f2"/><path d="M14 24h92c0 34-20 53-46 53S14 58 14 24zM60 77v62M36 141h48" ${k}/></svg>`;
+  const b = esc(s.boja), k = 'stroke="#7d918d" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  if (s.kat.id === 'kase') return `<svg viewBox="0 0 120 120"><path d="M20 56h80c0 26-17 42-40 42S20 82 20 56z" fill="#fff"/><ellipse cx="60" cy="56" rx="40" ry="12" fill="${b}"/><path d="M20 56h80c0 26-17 42-40 42S20 82 20 56z" ${k}/></svg>`;
+  if (s.kat.id === 'bez') return `<svg viewBox="0 0 120 150"><path d="M36 56h48l-5 84H41z" fill="${b}" opacity=".85"/><path d="M31 32h58l-8 110H39zM70 10 60 56" ${k}/></svg>`;
+  return `<svg viewBox="0 0 120 150"><path d="M20 40h80c-3 24-18 36-40 36S23 64 20 40z" fill="${b}" opacity=".85"/><path d="M16 26h88c0 33-19 51-44 51S16 59 16 26zM60 77v62M38 141h44" ${k}/></svg>`;
 };
 const slika = (s) => s.slika ? `<img src="${OSNOVA}img/${esc(s.slika)}.webp" class="${FOTO.has(s.slika) ? 'foto' : ZDELA.has(s.slika) ? 'zdela' : ''}" alt="" loading="lazy" decoding="async">` : crtez(s);
-const polje = (s) => POLJE[s.slika || s.naziv] || '#a5d8ee';
-const jezgro = (s, vise = '') => `<span class="papir"><span class="polje" style="--polje:${polje(s)}">${slika(s)}<span class="vred">${s.cena}</span>${s.oznaka && s.oznaka !== 'nosi naše ime' ? `<span class="pecat">${esc(s.oznaka)}</span>` : ''}</span><span class="ime">${esc(s.naziv)}</span>${vise}</span>`;
-const marka = (s) => `<li><button class="marka" type="button" data-i="${s.i}">${jezgro(s)}</button>${s.opis ? `<p>${esc(s.opis)}</p>` : ''}</li>`;
-const stavka = (s) => `<li class="st"><div><h3>${esc(s.naziv)}</h3>${s.mera ? `<small>${esc(s.mera)} l</small>` : ''}<i></i><b>${s.cena}</b></div>${s.opis ? `<p>${esc(s.opis)}</p>` : ''}</li>`;
+const ozn = (s) => s.oznaka && s.oznaka !== 'nosi naše ime' ? `<span class="ozn">${esc(s.oznaka)}</span>` : '';
+const pice = (s) => `<li><button class="pice" type="button" data-i="${s.i}"><span class="pl">${slika(s)}</span><span class="n"><span>${esc(s.naziv)}</span><b>${s.cena}</b></span>${ozn(s)}${s.opis ? `<p>${esc(s.opis)}</p>` : ''}</button></li>`;
+const stavka = (s) => `<li class="st${s.dod ? ' dod' : ''}"><div class="n"><span>${esc(s.naziv)}${s.mera ? `<small>${esc(s.mera)} l</small>` : ''}</span><b>${s.cena}</b></div>${s.opis ? `<p>${esc(s.opis)}</p>` : ''}</li>`;
 
 function sekcija(k) {
   const m = k.stavke.filter((s) => s.slika || s.boja), l = k.stavke.filter((s) => !m.includes(s));
-  return `<section class="sek" id="${k.id}"><h2>${esc(k.naziv)}</h2>${k.opis ? `<p class="uz">${esc(k.opis)}</p>` : ''}${m.length ? `<ul class="album">${m.map(marka).join('')}</ul>` : ''}${l.length || k.dodaci ? `<div class="tarifa"><ul>${l.map(stavka).join('')}</ul>${k.dodaci ? `<div class="dod"><h3>${esc(k.dodaci.naziv)}</h3><span>${k.dodaci.stavke.map(esc).join(', ')}</span><b>${k.dodaci.cena}</b></div>` : ''}</div>` : ''}</section>`;
+  if (k.dodaci) l.push({ naziv: k.dodaci.naziv, cena: k.dodaci.cena, opis: k.dodaci.stavke.join(', '), dod: true });
+  return `<section class="sek" id="${k.id}"><h2>${esc(k.naziv)}</h2>${k.opis ? `<p class="uz">${esc(k.opis)}</p>` : ''}${m.length ? `<ul class="mreza">${m.map(pice).join('')}</ul>` : ''}${l.length ? `<ul class="lista">${l.map(stavka).join('')}</ul>` : ''}</section>`;
 }
 function otvori(id, skoci) {
   const g = GRUPE.find((x) => x.id === id) || GRUPE.find((x) => x.sek.includes(id)) || GRUPE[0];
   if (g.id !== grupa) {
     grupa = g.id;
-    $('#meni').innerHTML = `<nav class="skok" aria-label="${esc(g.naziv)}">${g.sek.map((s) => `<a href="#${s}">${esc(kat[s].naziv.replace(/ kokteli$/, ''))}</a>`).join('')}</nav>${g.sek.map((s) => sekcija(kat[s])).join('')}`;
+    $('#pod').innerHTML = g.sek.map((s) => `<a href="#${s}">${esc(kat[s].naziv.replace(/ kokteli$/, ''))}</a>`).join('');
+    $('#pod').scrollLeft = 0;
+    $('#meni').innerHTML = g.sek.map((s) => sekcija(kat[s])).join('');
     $('#tabovi').innerHTML = GRUPE.map((x) => `<button type="button" role="tab" aria-selected="${x === g}" data-g="${x.id}">${esc(x.naziv)}</button>`).join('') + '<button class="lupa" type="button" id="lupa" aria-label="Pretraži meni"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.6 15.6 5 5"/></svg></button>';
   }
-  if (skoci) (id !== g.id && document.getElementById(id) || $('#meni')).scrollIntoView({ behavior: 'auto' });
+  if (skoci) { if (id !== g.id) document.getElementById(id)?.scrollIntoView({ behavior: 'auto' }); else scrollTo({ top: 0, behavior: 'auto' }); }
+  prati();
 }
 $('#tabovi').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
@@ -264,36 +159,32 @@ $('#tabovi').addEventListener('click', (e) => {
 });
 addEventListener('hashchange', () => { const id = location.hash.slice(1); if (!document.getElementById(id)) otvori(id, true); });
 
-// ---------- razglednica ----------
-const datum = new Intl.DateTimeFormat('sr-Latn', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'Europe/Belgrade' }).format(new Date()).replace(/\s/g, '').replace(/\.$/, '');
-const ZIG = `<svg class="zig" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="kr" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs><circle cx="60" cy="60" r="56" stroke-width="2.6"/><circle cx="60" cy="60" r="36" stroke-width="1.8"/><text><textPath href="#kr" textLength="262">VIBE CAFÉ &amp; COCKTAILS 32000 ČAČAK</textPath></text><path d="M26 50h68M26 71h68" stroke-width="1.8"/><text class="d" x="60" y="65.5" text-anchor="middle">${datum}</text></svg>`;
-let spil = [], poruke = [];
-const mesaj = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-function izvuci(prva) {
-  const m = mode();
-  if (!spil.length) spil = m === 'dan' ? mesaj(DAN.map((d) => stavke.find((s) => s.slika === d)).filter(Boolean)) : mesaj(stavke.filter((s) => s.slika && s.kat.doba === 'noc'));
-  if (!poruke.length) poruke = mesaj(PORUKE[m]);
-  let s = spil.pop(); if (prva && m === 'noc') s = stavke.find((x) => x.slika === 'whiskey-sour') || s;
-  const por = SVOJA[s.slika] || poruke.pop();
-  $('#razgl').innerHTML = `<div class="razgl"><div class="list"><p class="poruka">${esc(por)}</p><div class="kome"><div class="marka">${jezgro(s)}</div>${ZIG}<div class="adresa"><b>${esc(s.naziv)}</b><span>${esc(s.opis || s.kat.naziv)}</span><span>${s.cena} din</span></div></div></div></div>`;
-  $$('#razgl img').forEach((i) => { i.loading = 'eager'; });
-  const st = $('#stiglo'); st.classList.remove('leti'); void st.offsetWidth; st.classList.add('leti');
+// Podvučena je podkategorija koju gost trenutno gleda.
+let raf = 0;
+function prati() {
+  const s = $$('.sek'); if (!s.length) return;
+  let cur = s[0].id; for (const x of s) if (x.getBoundingClientRect().top < 140) cur = x.id;
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = s[s.length - 1].id;
+  $$('#pod a').forEach((a) => {
+    const on = a.hash === '#' + cur; if (on === a.hasAttribute('aria-current')) return;
+    a.toggleAttribute('aria-current', on);
+    if (on) { const n = $('#pod'); n.scrollTo({ left: a.offsetLeft - n.offsetLeft - (n.clientWidth - a.offsetWidth) / 2 }); }
+  });
 }
-$('#druga').onclick = () => izvuci();
+addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(prati); }, { passive: true });
 
-// ---------- uvećana marka ----------
 const vel = $('#vel');
 $('#meni').addEventListener('click', (e) => {
   const b = e.target.closest('[data-i]'); if (!b) return; const s = stavke[b.dataset.i];
-  vel.innerHTML = `<button class="x" type="button" aria-label="Zatvori"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button><div class="marka">${jezgro(s, `${s.opis ? `<p>${esc(s.opis)}</p>` : ''}${s.ukus ? `<p class="ukus">${esc(s.ukus)}</p>` : ''}`)}</div>`;
+  vel.innerHTML = `<button class="x" type="button" aria-label="Zatvori"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button><span class="pl">${slika(s)}</span><div class="n"><span>${esc(s.naziv)}</span><b>${s.cena}</b></div>${s.opis ? `<p>${esc(s.opis)}</p>` : ''}${s.ukus ? `<p>Ukus: ${esc(s.ukus)}</p>` : ''}`;
   vel.showModal();
 });
-vel.addEventListener('click', () => vel.close());
+vel.addEventListener('click', (e) => { if (e.target === vel || e.target.closest('.x')) vel.close(); });
 
-// ---------- pretraga: ne gleda kvačice, a gin je isto što i džin ----------
+// Pretraga ne gleda kvačice i zna da je gin isto što i džin.
 const ravno = (s) => s.toLowerCase().replace(/đ/g, 'dj').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/dzin/g, 'gin').replace(/dzus/g, 'sok').replace(/votk/g, 'vodk').replace(/tequil/g, 'tekil').replace(/whisk(e)?y/g, 'viski').replace(/burbon/g, 'burbon viski').replace(/kapucin/g, 'cappuccin').replace(/esspres|ekspres/g, 'espres');
 function trazi() {
-  const q = ravno($('#upit').value.trim()), r = q.split(/\s+/).filter(Boolean);
+  const r = ravno($('#upit').value.trim()).split(/\s+/).filter(Boolean);
   const l = r.length ? stavke.filter((s) => r.every((x) => s.trag.includes(x))) : [];
   $('#nadjeno').innerHTML = !r.length ? '<p class="nema">Upiši piće, jelo ili sastojak. Na primer limun, malina, džin ili pistać.</p>' : l.length ? `<ul>${l.map((s) => stavka({ ...s, opis: [s.kat.naziv, s.opis].filter(Boolean).join(': ') })).join('')}</ul>` : `<p class="nema">Nema ničega za „${esc($('#upit').value.trim())}“. Probaj kraću reč.</p>`;
 }
@@ -302,28 +193,10 @@ $('#tr form').addEventListener('submit', (e) => { e.preventDefault(); $('#upit')
 $('#zatvori').onclick = () => $('#tr').close();
 $('#tr').addEventListener('close', () => { $('#upit').value = ''; });
 
-// ---------- dan i noć ----------
-function setMode(m, save) {
-  html.dataset.mode = m; $('#mode').setAttribute('aria-checked', m === 'noc'); $('meta[name=theme-color]').content = m === 'dan' ? '#7ed0c5' : '#141e4a';
-  if (save) try { localStorage.setItem('vibe-mode', m); } catch (e) {}
-  if (stavke.length) { spil = []; poruke = []; izvuci(true); }
-}
-$('#mode').onclick = (e) => {
-  const m = mode() === 'dan' ? 'noc' : 'dan', el = e.currentTarget;
-  const menjaj = () => { setMode(m, true); otvori(m === 'dan' ? 'kafa-i-sveze' : 'kokteli'); };
-  if (!document.startViewTransition || calm) return menjaj();
-  const b = el.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-  html.classList.add('vt');
-  const t = document.startViewTransition(menjaj);
-  t.ready.then(() => html.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`] }, { duration: 850, easing: 'cubic-bezier(.6,0,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
-  t.finished.finally(() => html.classList.remove('vt'));
-};
-
 fetch(OSNOVA + 'meni.json').then((r) => r.json()).then((d) => {
   d.kategorije.forEach((k) => { kat[k.id] = k; k.stavke.forEach((s) => { s.kat = k; s.i = stavke.push(s) - 1; s.trag = ravno([s.naziv, s.opis, s.ukus, s.oznaka, k.naziv].filter(Boolean).join(' ')); }); });
-  setMode(mode());
-  const h = location.hash.slice(1); otvori(h || (mode() === 'dan' ? 'kafa-i-sveze' : 'kokteli'), !!h);
-}).catch(() => { $('#meni').innerHTML = '<p>Meni se nije učitao. Osveži stranicu ili pitaj konobara za meni.</p>'; });
+  const h = location.hash.slice(1); otvori(h || 'kokteli', !!h);
+}).catch(() => { $('#meni').innerHTML = '<p style="padding-top:40px">Meni se nije učitao. Osveži stranicu ili pitaj konobara za meni.</p>'; });
 }
 </script>
 </body>
