@@ -6,22 +6,27 @@
 <title>Vibe meni</title>
 <meta name="description" content="Meni Vibe Café &amp; Cocktails, Mutapova 19, Čačak. Kokteli, kafa, ovsene kaše, sokovi, pivo i vino sa cenama.">
 <meta name="robots" content="noindex"> <!-- probna verzija: skloni kad pređe na glavnu adresu -->
-<meta name="theme-color" content="#fbfcfb">
+<meta name="theme-color" content="#231b2e">
 <link rel="icon" href="/new-menu/img/favicon.png">
-<link rel="preload" href="/new-menu-2/fontovi/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/new-menu-2/fontovi/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Cene, opisi i slike su zajednički sa prvim predlogom: /new-menu/meni.json i /new-menu/img -->
 <style>
-  @font-face{font-family:Archivo;src:url(/new-menu-2/fontovi/archivo-latin.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-  @font-face{font-family:Archivo;src:url(/new-menu-2/fontovi/archivo-latin-ext.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-017F}
-  :root{--bg:#fbfcfb;--ink:#16191c;--tise:#5a6462;--linija:#dde4e2;--plocica:#e8efed;--akcent:#11706a;color-scheme:light}
+  @font-face{font-family:Gabarito;src:url(/new-menu-2/fontovi/gabarito-latin.woff2) format('woff2');font-weight:400 900;font-display:swap}
+  @font-face{font-family:Gabarito;src:url(/new-menu-2/fontovi/gabarito-latin-ext.woff2) format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0100-017F}
+  @property --akcent{syntax:'<color>';inherits:true;initial-value:#ff9d8a}
+  :root{--bg:#231b2e;--ink:#fcf4ea;--tise:#c0b4ca;--linija:#3d3250;--plocica:#33283f;--akcent:#ff9d8a;--na-akc:#231b2e;color-scheme:dark;transition:--akcent .35s}
+  /* svaka grupa ima svoju boju */
+  html[data-g=kafa-i-sveze]{--akcent:#ffc57d}
+  html[data-g=hrana]{--akcent:#c0e096}
+  html[data-g=pica]{--akcent:#97d6f0}
   *{box-sizing:border-box;margin:0;padding:0;min-width:0}
   html{scroll-behavior:smooth;scroll-padding-top:66px;-webkit-text-size-adjust:100%}
-  body{background:var(--bg);color:var(--ink);font:16px/1.4 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  body{background:var(--bg);color:var(--ink);font:16.5px/1.4 Gabarito,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
   button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
   img{display:block;max-width:100%}a{color:inherit}ul{list-style:none}
   .omot{max-width:1080px;margin:0 auto;padding:0 18px}
   :focus-visible{outline:2px solid var(--akcent);outline-offset:3px}
-  h2{font-size:clamp(27px,7.4vw,36px);font-weight:700;letter-spacing:-.025em;line-height:1.08}
+  h2{font-size:clamp(32px,8.8vw,44px);font-weight:750;letter-spacing:-.015em;line-height:1.05;color:var(--akcent)}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
   .znak{display:block;padding-top:22px;padding-bottom:14px}
@@ -31,7 +36,7 @@
   .pod{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--linija)}
   .pod nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;max-width:1080px;margin:0 auto;padding:0 18px}
   .pod nav::-webkit-scrollbar{display:none}
-  .pod a{flex:none;display:flex;align-items:center;height:50px;font-size:16px;font-weight:550;color:var(--tise);text-decoration:none;box-shadow:inset 0 0 0 var(--akcent);transition:box-shadow .2s,color .2s}
+  .pod a{flex:none;display:flex;align-items:center;height:50px;font-size:17px;font-weight:550;color:var(--tise);text-decoration:none;box-shadow:inset 0 0 0 var(--akcent);transition:box-shadow .2s,color .2s}
   .pod a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--akcent)}
 
   main.omot{min-height:80vh;padding-bottom:56px}
@@ -39,13 +44,13 @@
   .sek .uz{color:var(--tise);margin-top:6px;max-width:48ch}
   .mreza{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;margin-top:18px}
   .pice{display:block;width:100%;text-align:left}
-  .pl{position:relative;display:block;aspect-ratio:1/1.08;background:var(--plocica);border-radius:10px;overflow:hidden}
+  .pl{position:relative;display:block;aspect-ratio:1/1.08;background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--b,var(--plocica)) 46%,var(--plocica)),var(--plocica) 74%);border-radius:18px;overflow:hidden}
   .pl img,.pl svg{position:absolute;left:10%;top:9%;width:80%;height:83%;max-width:none;object-fit:contain;object-position:50% 100%}
   .pl img.foto{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
   .pl img.zdela{left:7%;top:10%;width:86%;height:80%;object-position:50% 50%}
   .n{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:11px;line-height:1.2}
-  .n span{font-size:17px;font-weight:650;letter-spacing:-.012em}
-  .n b{flex:none;font-size:17px;font-weight:650}
+  .n span{font-size:18.5px;font-weight:650;letter-spacing:-.003em}
+  .n b{flex:none;font-size:19px;font-weight:700;color:var(--akcent)}
   .pice p,.st p{color:var(--tise);font-size:15px;line-height:1.36;margin-top:4px}
   .ozn{display:block;color:var(--akcent);font-size:14.5px;font-weight:600;margin-top:3px}
   .mreza li:first-child:nth-last-child(odd){grid-column:1/-1}
@@ -55,36 +60,35 @@
   .mreza+.lista{margin-top:22px;border-top:1px solid var(--linija)}
   .st{padding:12px 0;border-bottom:1px solid var(--linija);break-inside:avoid}
   .st .n{margin:0}
-  .st small{font-size:14.5px;font-weight:400;color:var(--tise);letter-spacing:0;margin-left:6px;white-space:nowrap}
+  .st small{font-size:15px;font-weight:400;color:var(--tise);letter-spacing:0;margin-left:6px;white-space:nowrap}
   .st p{padding-right:56px}
-  .st.dod span{color:var(--akcent)}.st.dod b{color:var(--akcent)}
+  .st.dod{border:0;background:var(--plocica);border-radius:14px;padding:13px 16px;margin-top:14px}.st.dod p{padding-right:40px}
   @media(min-width:760px){.mreza{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px}.mreza li:first-child:nth-last-child(odd){grid-column:auto}.mreza li:first-child:nth-last-child(odd) .pl{aspect-ratio:1/1.08}.lista{columns:2;column-gap:48px}.sek{padding-top:48px}}
 
-  footer{border-top:1px solid var(--linija);padding:32px 0 116px;color:var(--tise);font-size:15px}
+  footer{border-top:1px solid var(--linija);padding:32px 0 124px;color:var(--tise);font-size:15px}
   footer .omot{display:grid;gap:14px}
   footer strong{color:var(--ink);font-size:17px;font-weight:650;line-height:1.35}
   footer a{color:var(--akcent);font-weight:600}footer p{max-width:56ch}
-  .rez{justify-self:start;display:flex;align-items:center;height:48px;padding:0 20px;border:1.5px solid var(--akcent);border-radius:10px;text-decoration:none;font-size:16px}
+  .rez{justify-self:start;display:flex;align-items:center;height:48px;padding:0 20px;background:var(--akcent);color:var(--na-akc)!important;border-radius:99px;text-decoration:none;font-size:16px}
 
   /* glavne kategorije: dole, na dohvat palca */
-  .traka{position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--linija);box-shadow:0 -4px 18px rgba(22,25,28,.07);padding-bottom:env(safe-area-inset-bottom)}
+  .traka{position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--bg);box-shadow:0 -1px 0 var(--linija),0 -10px 26px rgba(16,10,24,.45);padding-bottom:env(safe-area-inset-bottom)}
   .traka div{display:flex;gap:2px;max-width:600px;margin:0 auto;padding:8px}
-  .traka button{flex:1 1 auto;height:50px;padding:0 9px;border-radius:10px;font-weight:650;font-size:16px;letter-spacing:-.012em;white-space:nowrap;transition:background .2s,color .2s}
-  .traka button[aria-selected=true]{background:var(--akcent);color:#fff}
-  .traka .lupa{flex:0 0 48px;display:grid;place-items:center;padding:0}
-  .traka svg{width:22px;height:22px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round}
+  .traka button{flex:1 1 auto;height:58px;padding:5px 8px 0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:600;font-size:14.5px;line-height:1.15;white-space:nowrap;transition:background .2s,color .2s}
+  .traka button[aria-selected=true]{background:var(--akcent);color:var(--na-akc)}
+  .traka svg{width:25px;height:25px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
   .traka :focus-visible{outline-offset:-3px}
 
   dialog{border:0;padding:0;max-width:none;max-height:none;background:var(--bg);color:var(--ink)}
-  dialog::backdrop{background:rgba(22,25,28,.5)}
-  #vel{margin:auto auto 0;width:min(100%,460px);border-radius:16px 16px 0 0;padding:16px 16px calc(28px + env(safe-area-inset-bottom))}
+  dialog::backdrop{background:rgba(14,9,22,.72)}
+  #vel{margin:auto auto 0;width:min(100%,460px);border-radius:26px 26px 0 0;padding:16px 16px calc(28px + env(safe-area-inset-bottom))}
   #vel[open]{animation:gore .26s ease-out}@keyframes gore{from{transform:translateY(28px);opacity:0}}
   #vel .pl{aspect-ratio:auto;height:min(50dvh,400px)}
   #vel .n{margin-top:18px}#vel .n span,#vel .n b{font-size:25px;font-weight:700;letter-spacing:-.025em}
   #vel p{margin-top:6px;color:var(--tise);font-size:17px}
   #vel .x{position:absolute;right:26px;top:26px;width:46px;height:46px;display:grid;place-items:center;background:var(--bg);border-radius:50%;z-index:2}
   .x svg{width:19px;height:19px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
-  @media(min-width:700px){#vel{margin:auto;border-radius:16px}}
+  @media(min-width:700px){#vel{margin:auto;border-radius:26px}}
   #tr{width:100%;height:100dvh;margin:0;overflow:auto}
   #tr form{position:sticky;top:0;background:var(--bg);z-index:1;display:flex;align-items:center;gap:8px;padding:12px 18px;max-width:720px;margin:0 auto;border-bottom:1px solid var(--linija)}
   #tr input{flex:1;height:48px;border:0;background:none;font-size:19px;border-radius:0;outline:0}
@@ -121,18 +125,25 @@ const GRUPE = [
 ];
 const FOTO = new Set(['violet-royale', 'velvet-cherry', 'serbian-spritz', 'pistac-kafa', 'latte-karamela', 'domaca-kafa', 'kuvano-vino', 'kakao', 'limunada', 'ice-tea', 'kroasan-slatki', 'kroasan-slani', 'sladoled', 'posna-kasa', 'kasa-na-vodi', 'cokoladni-kranc', 'vocni-kranc']);
 const ZDELA = new Set(['protein-oats', 'pistachio-dream', 'berry-cheesecake', 'bueno-oats', 'peanut-banana', 'apple-cinnamon']);
+const IKONA = {
+  kokteli: '<path d="M4 5h16l-8 8.5zM12 13.5V20M8 20h8M15 5l2.5-3"/>',
+  'kafa-i-sveze': '<path d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3v2.5M12 3v2.5"/>',
+  hrana: '<path d="M3 11h18a9 9 0 0 1-18 0zM8.500 20h7M8 7.500c0-1.500 1.500-1.500 1.500-3M13.500 7.500c0-1.500 1.500-1.500 1.500-3"/>',
+  pica: '<path d="M5 7h10v12a1.500 1.500 0 0 1-1.500 1.500h-7A1.500 1.500 0 0 1 5 19zM15 10h2.500a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H15M8.500 11v6M11.500 11v6M5 7a2.500 2.500 0 0 1 2.500-3.500 3 3 0 0 1 5 0A2.500 2.500 0 0 1 15 7"/>',
+};
+const ik = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 let kat = {}, stavke = [], grupa = '';
 
 // Za stavke bez fotografije: tih crtež čaše ili činije u boji pića.
 const crtez = (s) => {
-  const b = esc(s.boja), k = 'stroke="#7d918d" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"';
-  if (s.kat.id === 'kase') return `<svg viewBox="0 0 120 120"><path d="M20 56h80c0 26-17 42-40 42S20 82 20 56z" fill="#fff"/><ellipse cx="60" cy="56" rx="40" ry="12" fill="${b}"/><path d="M20 56h80c0 26-17 42-40 42S20 82 20 56z" ${k}/></svg>`;
+  const b = esc(s.boja), k = 'stroke="#e9dfe9" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  if (s.kat.id === 'kase') return `<svg viewBox="0 0 120 120"><path d="M20 56h80c0 26-17 42-40 42S20 82 20 56z" fill="#51425f"/><ellipse cx="60" cy="56" rx="40" ry="12" fill="${b}"/><path d="M20 56h80c0 26-17 42-40 42S20 82 20 56z" ${k}/></svg>`;
   if (s.kat.id === 'bez') return `<svg viewBox="0 0 120 150"><path d="M36 56h48l-5 84H41z" fill="${b}" opacity=".85"/><path d="M31 32h58l-8 110H39zM70 10 60 56" ${k}/></svg>`;
   return `<svg viewBox="0 0 120 150"><path d="M20 40h80c-3 24-18 36-40 36S23 64 20 40z" fill="${b}" opacity=".85"/><path d="M16 26h88c0 33-19 51-44 51S16 59 16 26zM60 77v62M38 141h44" ${k}/></svg>`;
 };
 const slika = (s) => s.slika ? `<img src="${OSNOVA}img/${esc(s.slika)}.webp" class="${FOTO.has(s.slika) ? 'foto' : ZDELA.has(s.slika) ? 'zdela' : ''}" alt="" loading="lazy" decoding="async">` : crtez(s);
 const ozn = (s) => s.oznaka && s.oznaka !== 'nosi naše ime' ? `<span class="ozn">${esc(s.oznaka)}</span>` : '';
-const pice = (s) => `<li><button class="pice" type="button" data-i="${s.i}"><span class="pl">${slika(s)}</span><span class="n"><span>${esc(s.naziv)}</span><b>${s.cena}</b></span>${ozn(s)}${s.opis ? `<p>${esc(s.opis)}</p>` : ''}</button></li>`;
+const pice = (s) => `<li><button class="pice" type="button" data-i="${s.i}"><span class="pl"${s.boja ? ` style="--b:${esc(s.boja)}"` : ''}>${slika(s)}</span><span class="n"><span>${esc(s.naziv)}</span><b>${s.cena}</b></span>${ozn(s)}${s.opis ? `<p>${esc(s.opis)}</p>` : ''}</button></li>`;
 const stavka = (s) => `<li class="st${s.dod ? ' dod' : ''}"><div class="n"><span>${esc(s.naziv)}${s.mera ? `<small>${esc(s.mera)} l</small>` : ''}</span><b>${s.cena}</b></div>${s.opis ? `<p>${esc(s.opis)}</p>` : ''}</li>`;
 
 function sekcija(k) {
@@ -143,13 +154,13 @@ function sekcija(k) {
 function otvori(id, skoci) {
   const g = GRUPE.find((x) => x.id === id) || GRUPE.find((x) => x.sek.includes(id)) || GRUPE[0];
   if (g.id !== grupa) {
-    grupa = g.id;
+    grupa = g.id; document.documentElement.dataset.g = g.id;
     $('#pod').innerHTML = g.sek.map((s) => `<a href="#${s}">${esc(kat[s].naziv.replace(/ kokteli$/, ''))}</a>`).join('');
     $('#pod').scrollLeft = 0;
     $('#meni').innerHTML = g.sek.map((s) => sekcija(kat[s])).join('');
-    $('#tabovi').innerHTML = GRUPE.map((x) => `<button type="button" role="tab" aria-selected="${x === g}" data-g="${x.id}">${esc(x.naziv)}</button>`).join('') + '<button class="lupa" type="button" id="lupa" aria-label="Pretraži meni"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.6 15.6 5 5"/></svg></button>';
+    $('#tabovi').innerHTML = GRUPE.map((x) => `<button type="button" role="tab" aria-selected="${x === g}" data-g="${x.id}">${ik(IKONA[x.id])}${esc(x.naziv)}</button>`).join('') + '<button type="button" id="lupa">' + ik('<circle cx="10.5" cy="10.5" r="6.500"/><path d="m15.600 15.600 5 5"/>') + 'Traži</button>';
   }
-  if (skoci) { if (id !== g.id) document.getElementById(id)?.scrollIntoView({ behavior: 'auto' }); else scrollTo({ top: 0, behavior: 'auto' }); }
+  if (skoci) { if (id !== g.id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: 0, behavior: 'instant' }); }
   prati();
 }
 $('#tabovi').addEventListener('click', (e) => {
@@ -176,7 +187,7 @@ addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnima
 const vel = $('#vel');
 $('#meni').addEventListener('click', (e) => {
   const b = e.target.closest('[data-i]'); if (!b) return; const s = stavke[b.dataset.i];
-  vel.innerHTML = `<button class="x" type="button" aria-label="Zatvori"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button><span class="pl">${slika(s)}</span><div class="n"><span>${esc(s.naziv)}</span><b>${s.cena}</b></div>${s.opis ? `<p>${esc(s.opis)}</p>` : ''}${s.ukus ? `<p>Ukus: ${esc(s.ukus)}</p>` : ''}`;
+  vel.innerHTML = `<button class="x" type="button" aria-label="Zatvori"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button><span class="pl"${s.boja ? ` style="--b:${esc(s.boja)}"` : ''}>${slika(s)}</span><div class="n"><span>${esc(s.naziv)}</span><b>${s.cena}</b></div>${s.opis ? `<p>${esc(s.opis)}</p>` : ''}${s.ukus ? `<p>Ukus: ${esc(s.ukus)}</p>` : ''}`;
   vel.showModal();
 });
 vel.addEventListener('click', (e) => { if (e.target === vel || e.target.closest('.x')) vel.close(); });
