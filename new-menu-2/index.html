@@ -8,25 +8,28 @@
 <meta name="robots" content="noindex"> <!-- probna verzija: skloni kad pređe na glavnu adresu -->
 <meta name="theme-color" content="#231b2e">
 <link rel="icon" href="/new-menu/img/favicon.png">
-<link rel="preload" href="/new-menu-2/fontovi/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/new-menu/fontovi/uska-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Cene, opisi i slike su zajednički sa prvim predlogom: /new-menu/meni.json i /new-menu/img -->
 <style>
-  @font-face{font-family:Gabarito;src:url(/new-menu-2/fontovi/gabarito-latin.woff2) format('woff2');font-weight:400 900;font-display:swap}
-  @font-face{font-family:Gabarito;src:url(/new-menu-2/fontovi/gabarito-latin-ext.woff2) format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0100-017F}
+  /* isti fontovi kao u prvom predlogu */
+  @font-face{font-family:Uska;src:url(/new-menu/fontovi/uska-latin.woff2) format('woff2');font-weight:1 1000;font-display:swap}
+  @font-face{font-family:Uska;src:url(/new-menu/fontovi/uska-latin-ext.woff2) format('woff2');font-weight:1 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+  @font-face{font-family:Tekst;src:url(/new-menu/fontovi/tekst-latin.woff2) format('woff2');font-weight:1 1000;font-display:swap}
+  @font-face{font-family:Tekst;src:url(/new-menu/fontovi/tekst-latin-ext.woff2) format('woff2');font-weight:1 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
   @property --akcent{syntax:'<color>';inherits:true;initial-value:#ff9d8a}
-  :root{--bg:#231b2e;--ink:#fcf4ea;--tise:#c0b4ca;--linija:#3d3250;--plocica:#33283f;--akcent:#ff9d8a;--na-akc:#231b2e;color-scheme:dark;transition:--akcent .35s}
+  :root{--uska:Uska,'Arial Narrow',sans-serif;--bg:#231b2e;--ink:#fcf4ea;--tise:#c0b4ca;--linija:#3d3250;--plocica:#33283f;--akcent:#ff9d8a;--na-akc:#231b2e;color-scheme:dark;transition:--akcent .35s}
   /* svaka grupa ima svoju boju */
   html[data-g=kafa-i-sveze]{--akcent:#ffc57d}
   html[data-g=hrana]{--akcent:#c0e096}
   html[data-g=pica]{--akcent:#97d6f0}
   *{box-sizing:border-box;margin:0;padding:0;min-width:0}
   html{scroll-behavior:smooth;scroll-padding-top:66px;-webkit-text-size-adjust:100%}
-  body{background:var(--bg);color:var(--ink);font:16.5px/1.4 Gabarito,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  body{background:var(--bg);color:var(--ink);font:16.5px/1.42 Tekst,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
   button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
   img{display:block;max-width:100%}a{color:inherit}ul{list-style:none}
   .omot{max-width:1080px;margin:0 auto;padding:0 18px}
   :focus-visible{outline:2px solid var(--akcent);outline-offset:3px}
-  h2{font-size:clamp(32px,8.8vw,44px);font-weight:750;letter-spacing:-.015em;line-height:1.05;color:var(--akcent)}
+  h2{font:850 clamp(44px,12.9vw,80px)/.88 var(--uska);text-transform:uppercase;letter-spacing:-.006em;color:var(--akcent)}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
   .znak{display:block;padding-top:22px;padding-bottom:14px}
@@ -36,22 +39,23 @@
   .pod{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--linija)}
   .pod nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;max-width:1080px;margin:0 auto;padding:0 18px}
   .pod nav::-webkit-scrollbar{display:none}
-  .pod a{flex:none;display:flex;align-items:center;height:50px;font-size:17px;font-weight:550;color:var(--tise);text-decoration:none;box-shadow:inset 0 0 0 var(--akcent);transition:box-shadow .2s,color .2s}
+  .pod a{flex:none;display:flex;align-items:center;height:52px;padding-top:1px;font:650 22px/1 var(--uska);text-transform:uppercase;letter-spacing:.012em;color:var(--tise);text-decoration:none;box-shadow:inset 0 0 0 var(--akcent);transition:box-shadow .2s,color .2s}
   .pod a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--akcent)}
 
   main.omot{min-height:80vh;padding-bottom:56px}
   .sek{padding-top:34px}
-  .sek .uz{color:var(--tise);margin-top:6px;max-width:48ch}
+  .sek .uz{color:var(--tise);margin-top:9px;max-width:48ch}
   .mreza{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;margin-top:18px}
   .pice{display:block;width:100%;text-align:left}
   .pl{position:relative;display:block;aspect-ratio:1/1.08;background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--b,var(--plocica)) 46%,var(--plocica)),var(--plocica) 74%);border-radius:18px;overflow:hidden}
   .pl img,.pl svg{position:absolute;left:10%;top:9%;width:80%;height:83%;max-width:none;object-fit:contain;object-position:50% 100%}
   .pl img.foto{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
   .pl img.zdela{left:7%;top:10%;width:86%;height:80%;object-position:50% 50%}
-  .n{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:11px;line-height:1.2}
-  .n span{font-size:18.5px;font-weight:650;letter-spacing:-.003em}
-  .n b{flex:none;font-size:19px;font-weight:700;color:var(--akcent)}
+  .n{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:12px;font-family:var(--uska);line-height:1}
+  .n span{font-size:25px;font-weight:700;text-transform:uppercase;letter-spacing:.008em}
+  .n b{flex:none;font-size:27px;font-weight:750;color:var(--akcent)}
   .pice p,.st p{color:var(--tise);font-size:15px;line-height:1.36;margin-top:4px}
+  .pice .n{gap:8px}.pice .n span{font-size:22.5px;letter-spacing:0}.pice .n b{font-size:25px}
   .ozn{display:block;color:var(--akcent);font-size:14.5px;font-weight:600;margin-top:3px}
   .mreza li:first-child:nth-last-child(odd){grid-column:1/-1}
   .mreza li:first-child:nth-last-child(odd) .pl{aspect-ratio:1/.6}
@@ -60,21 +64,21 @@
   .mreza+.lista{margin-top:22px;border-top:1px solid var(--linija)}
   .st{padding:12px 0;border-bottom:1px solid var(--linija);break-inside:avoid}
   .st .n{margin:0}
-  .st small{font-size:15px;font-weight:400;color:var(--tise);letter-spacing:0;margin-left:6px;white-space:nowrap}
+  .st small{font:400 15px Tekst,sans-serif;text-transform:none;color:var(--tise);letter-spacing:0;margin-left:7px;white-space:nowrap}
   .st p{padding-right:56px}
   .st.dod{border:0;background:var(--plocica);border-radius:14px;padding:13px 16px;margin-top:14px}.st.dod p{padding-right:40px}
   @media(min-width:760px){.mreza{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px}.mreza li:first-child:nth-last-child(odd){grid-column:auto}.mreza li:first-child:nth-last-child(odd) .pl{aspect-ratio:1/1.08}.lista{columns:2;column-gap:48px}.sek{padding-top:48px}}
 
   footer{border-top:1px solid var(--linija);padding:32px 0 124px;color:var(--tise);font-size:15px}
   footer .omot{display:grid;gap:14px}
-  footer strong{color:var(--ink);font-size:17px;font-weight:650;line-height:1.35}
+  footer strong{color:var(--ink);font:750 27px/1.05 var(--uska);text-transform:uppercase}
   footer a{color:var(--akcent);font-weight:600}footer p{max-width:56ch}
-  .rez{justify-self:start;display:flex;align-items:center;height:48px;padding:0 20px;background:var(--akcent);color:var(--na-akc)!important;border-radius:99px;text-decoration:none;font-size:16px}
+  .rez{justify-self:start;display:flex;align-items:center;height:48px;padding:0 20px;background:var(--akcent);color:var(--na-akc)!important;border-radius:99px;text-decoration:none;font:750 22px/1 var(--uska);text-transform:uppercase;letter-spacing:.01em}
 
   /* glavne kategorije: dole, na dohvat palca */
   .traka{position:fixed;z-index:20;left:0;right:0;bottom:0;background:var(--bg);box-shadow:0 -1px 0 var(--linija),0 -10px 26px rgba(16,10,24,.45);padding-bottom:env(safe-area-inset-bottom)}
   .traka div{display:flex;gap:2px;max-width:600px;margin:0 auto;padding:8px}
-  .traka button{flex:1 1 auto;height:58px;padding:5px 8px 0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:600;font-size:14.5px;line-height:1.15;white-space:nowrap;transition:background .2s,color .2s}
+  .traka button{flex:1 1 auto;height:58px;padding:5px 8px 0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:700 18.5px/1 var(--uska);text-transform:uppercase;letter-spacing:.015em;white-space:nowrap;transition:background .2s,color .2s}
   .traka button[aria-selected=true]{background:var(--akcent);color:var(--na-akc)}
   .traka svg{width:25px;height:25px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
   .traka :focus-visible{outline-offset:-3px}
@@ -84,7 +88,7 @@
   #vel{margin:auto auto 0;width:min(100%,460px);border-radius:26px 26px 0 0;padding:16px 16px calc(28px + env(safe-area-inset-bottom))}
   #vel[open]{animation:gore .26s ease-out}@keyframes gore{from{transform:translateY(28px);opacity:0}}
   #vel .pl{aspect-ratio:auto;height:min(50dvh,400px)}
-  #vel .n{margin-top:18px}#vel .n span,#vel .n b{font-size:25px;font-weight:700;letter-spacing:-.025em}
+  #vel .n{margin-top:18px}#vel .n span,#vel .n b{font-size:46px;font-weight:800;letter-spacing:0;line-height:.92}
   #vel p{margin-top:6px;color:var(--tise);font-size:17px}
   #vel .x{position:absolute;right:26px;top:26px;width:46px;height:46px;display:grid;place-items:center;background:var(--bg);border-radius:50%;z-index:2}
   .x svg{width:19px;height:19px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
