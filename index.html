@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#24272e">
 <link rel="icon" href="/img/favicon.png">
 <link rel="preload" href="/fontovi/uska-latin.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Cene i opisi se menjaju u meni.json. Slike su u img/, a kategorije u donjem meniju su GRUPE u skripti. -->
+<!-- Cene i opisi se menjaju u meni.json, engleski prevodi su u en.json. Slike su u img/, a kategorije u donjem meniju su GRUPE u skripti. -->
 <style>
   @font-face{font-family:Uska;src:url(/fontovi/uska-latin.woff2) format('woff2');font-weight:1 1000;font-display:swap}
   @font-face{font-family:Uska;src:url(/fontovi/uska-latin-ext.woff2) format('woff2');font-weight:1 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
@@ -32,7 +32,10 @@
   h2{font:850 clamp(44px,12.9vw,80px)/.88 var(--uska);text-transform:uppercase;letter-spacing:-.006em;color:var(--akcent)}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-  .znak{display:block;padding-top:22px;padding-bottom:14px}
+  header.omot{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:6px}
+  .jezik{display:flex;padding:3px;border-radius:99px;background:var(--plocica)}
+  .jezik button{width:46px;height:40px;padding-top:1px;border-radius:99px;font:700 20px/1 var(--uska);letter-spacing:.02em;color:var(--tise);transition:background .2s,color .2s}
+  .jezik button[aria-pressed=true]{background:var(--akcent);color:var(--na-akc)}
   .znak svg{display:block;width:124px;fill:currentColor}
 
   /* podkategorije: ostaju pri vrhu dok gost skroluje */
@@ -104,18 +107,18 @@
 </style>
 </head>
 <body>
-<header class="omot"><h1 class="znak"><svg viewBox="0 0 476.5 98.75" role="img" aria-label="Vibe, meni"><path fill-rule="evenodd" d="M374 88L374 97.75L475.8 97.5L475.5 88ZM374 44.5L374.2 54.25L475.8 53.75L475.8 44.75L475 44.25ZM374 0.75L374.2 10.5L475.8 10L475.2 0.5ZM202.2 1L202.8 10.5L320 10.75L326 13.25L329.8 16.75L332.5 21.75L333.5 26.75L333 32L330 38L324.8 42.5L317.8 44.5L202.2 44.5L202.2 97.75L318.8 97.75L323.8 96.75L329.8 94.25L334 91.25L338.8 86L342.8 76.5L342.8 65.25L339.8 57.75L332.5 49L337.2 44.25L341.2 37.5L343.2 30.25L343.2 24.5L341.8 18.25L339.5 13.75L336.8 10L330.2 4.5L326.2 2.5L318.2 0.5ZM212 55.25L318.5 54.75L325.8 57.25L330.5 61.75L333 67.25L333.2 74L331.2 79.75L328.2 83.5L322.5 87L317.8 88L212.5 88ZM162.2 0.5L161.8 97.5L171.8 98L171.8 0.75ZM131 0.5L119 0.75L70.5 71.25L77 81ZM0.75 0.5L0.5 1.25L65.75 97.75L72.25 88.25L12.75 1.25L12 0.5Z"/></svg></h1></header>
+<header class="omot"><h1 class="znak"><svg viewBox="0 0 476.5 98.75" role="img" aria-label="Vibe, meni"><path fill-rule="evenodd" d="M374 88L374 97.75L475.8 97.5L475.5 88ZM374 44.5L374.2 54.25L475.8 53.75L475.8 44.75L475 44.25ZM374 0.75L374.2 10.5L475.8 10L475.2 0.5ZM202.2 1L202.8 10.5L320 10.75L326 13.25L329.8 16.75L332.5 21.75L333.5 26.75L333 32L330 38L324.8 42.5L317.8 44.5L202.2 44.5L202.2 97.75L318.8 97.75L323.8 96.75L329.8 94.25L334 91.25L338.8 86L342.8 76.5L342.8 65.25L339.8 57.75L332.5 49L337.2 44.25L341.2 37.5L343.2 30.25L343.2 24.5L341.8 18.25L339.5 13.75L336.8 10L330.2 4.5L326.2 2.5L318.2 0.5ZM212 55.25L318.5 54.75L325.8 57.25L330.5 61.75L333 67.25L333.2 74L331.2 79.75L328.2 83.5L322.5 87L317.8 88L212.5 88ZM162.2 0.5L161.8 97.5L171.8 98L171.8 0.75ZM131 0.5L119 0.75L70.5 71.25L77 81ZM0.75 0.5L0.5 1.25L65.75 97.75L72.25 88.25L12.75 1.25L12 0.5Z"/></svg></h1><div class="jezik" id="jezik" role="group" aria-label="Jezik / Language"><button type="button" data-l="sr" lang="sr" aria-label="Srpski" aria-pressed="true">SR</button><button type="button" data-l="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div></header>
 <div class="pod"><nav id="pod" aria-label="Podkategorije"></nav></div>
 <main class="omot" id="meni"></main>
 <footer><div class="omot">
   <strong>Vibe Café &amp; Cocktails<br>Mutapova 19, Čačak</strong>
-  <p>Cene su u dinarima. Za alergene i sastojke pitaj osoblje. Alkohol služimo samo punoletnima.</p>
-  <a class="rez" href="https://rezervacije.vibe-cafe.rs">Rezerviši sto</a>
+  <p data-t="napomena">Cene su u dinarima. Za alergene i sastojke pitaj osoblje. Alkohol služimo samo punoletnima.</p>
+  <a class="rez" data-t="rez" href="https://rezervacije.vibe-cafe.rs">Rezerviši sto</a>
   <p>Instagram: <a href="https://www.instagram.com/vibe_cafe_cocktails/">@vibe_cafe_cocktails</a></p>
 </div></footer>
 <nav class="traka" aria-label="Glavne kategorije"><div id="tabovi" role="tablist"></div></nav>
 <dialog id="vel" aria-label="Detalji"></dialog>
-<dialog id="tr" aria-label="Pretraga"><form role="search"><input id="upit" type="search" placeholder="Piće ili sastojak" aria-label="Pretraga menija" autocomplete="off" enterkeyhint="search"><button type="button" id="zatvori">Zatvori</button></form><div class="nadj" id="nadjeno" aria-live="polite"></div></dialog>
+<dialog id="tr" aria-label="Pretraga"><form role="search"><input id="upit" type="search" placeholder="Piće ili sastojak" aria-label="Pretraga menija" autocomplete="off" enterkeyhint="search"><button type="button" id="zatvori" data-t="zatvori">Zatvori</button></form><div class="nadj" id="nadjeno" aria-live="polite"></div></dialog>
 
 <script>
 {
@@ -140,6 +143,19 @@ const IKONA = {
 const ik = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 let kat = {}, stavke = [], grupa = '';
 
+// ---------- jezik ----------
+const TEKST = {
+  sr: { napomena: 'Cene su u dinarima. Za alergene i sastojke pitaj osoblje. Alkohol služimo samo punoletnima.', rez: 'Rezerviši sto', zatvori: 'Zatvori', trazi: 'Traži', polje: 'Piće ili sastojak', ukus: 'Ukus', pomoc: 'Upiši piće, jelo ili sastojak. Na primer limun, malina, džin ili pistać.', nema: (q) => `Nema ničega za „${q}“. Probaj kraću reč.`, meni: 'Vibe meni' },
+  en: { napomena: 'Prices are in Serbian dinars (RSD). Please ask our staff about allergens and ingredients. We serve alcohol to adults only.', rez: 'Book a table', zatvori: 'Close', trazi: 'Search', polje: 'Drink or ingredient', ukus: 'Taste', pomoc: 'Type a drink, dish or ingredient. For example lemon, raspberry, gin or pistachio.', nema: (q) => `Nothing found for “${q}”. Try a shorter word.`, meni: 'Vibe menu' },
+};
+let jezik = 'sr', EN = null;
+const u = (k) => TEKST[jezik][k];
+// Prevodi ceo tekst ili deo po deo; brojevi (cene) uvek ostaju iz meni.json. Bez prevoda ostaje srpski.
+const deo = (t) => { const br = []; const p = EN[t.replace(/\d+/g, (x) => { br.push(x); return '#'; })]; return p === undefined ? t : p.replace(/#/g, () => br.shift()); };
+const naEn = (t) => !t || !EN ? t : EN[t] ?? t.split(/(, |: )/).map(deo).join('');
+const p = (t) => jezik === 'en' ? naEn(t) : t;
+const mera = (m) => jezik === 'en' ? m.replace(',', '.') : m;
+
 // Za stavke bez fotografije: tih crtež čaše ili činije u boji pića.
 const crtez = (s) => {
   const b = esc(s.boja), k = 'stroke="#ece7dc" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"';
@@ -148,23 +164,23 @@ const crtez = (s) => {
   return `<svg viewBox="0 0 120 150"><path d="M20 40h80c-3 24-18 36-40 36S23 64 20 40z" fill="${b}" opacity=".85"/><path d="M16 26h88c0 33-19 51-44 51S16 59 16 26zM60 77v62M38 141h44" ${k}/></svg>`;
 };
 const slika = (s) => s.slika ? `<img src="${OSNOVA}img/${esc(s.slika)}.webp" class="${FOTO.has(s.slika) ? 'foto' : ZDELA.has(s.slika) ? 'zdela' : ''}" alt="" loading="lazy" decoding="async">` : crtez(s);
-const ozn = (s) => s.oznaka && s.oznaka !== 'nosi naše ime' ? `<span class="ozn">${esc(s.oznaka)}</span>` : '';
-const pice = (s) => `<li><button class="pice" type="button" data-i="${s.i}"><span class="pl"${s.boja ? ` style="--b:${esc(s.boja)}"` : ''}>${slika(s)}</span><span class="n"><span>${esc(s.naziv)}</span><b>${s.cena}</b></span>${ozn(s)}${s.opis ? `<p>${esc(s.opis)}</p>` : ''}</button></li>`;
-const stavka = (s) => `<li class="st${s.dod ? ' dod' : ''}"><div class="n"><span>${esc(s.naziv)}${s.mera ? `<small>${esc(s.mera)} l</small>` : ''}</span><b>${s.cena}</b></div>${s.opis ? `<p>${esc(s.opis)}</p>` : ''}</li>`;
+const ozn = (s) => s.oznaka && s.oznaka !== 'nosi naše ime' ? `<span class="ozn">${esc(p(s.oznaka))}</span>` : '';
+const pice = (s) => `<li><button class="pice" type="button" data-i="${s.i}"><span class="pl"${s.boja ? ` style="--b:${esc(s.boja)}"` : ''}>${slika(s)}</span><span class="n"><span>${esc(p(s.naziv))}</span><b>${s.cena}</b></span>${ozn(s)}${s.opis ? `<p>${esc(p(s.opis))}</p>` : ''}</button></li>`;
+const stavka = (s) => `<li class="st${s.dod ? ' dod' : ''}"><div class="n"><span>${esc(p(s.naziv))}${s.mera ? `<small>${esc(mera(s.mera))} l</small>` : ''}</span><b>${s.cena}</b></div>${s.opis ? `<p>${esc(p(s.opis))}</p>` : ''}</li>`;
 
 function sekcija(k) {
   const m = k.stavke.filter((s) => s.slika || s.boja), l = k.stavke.filter((s) => !m.includes(s));
   if (k.dodaci) l.push({ naziv: k.dodaci.naziv, cena: k.dodaci.cena, opis: k.dodaci.stavke.join(', '), dod: true });
-  return `<section class="sek" id="${k.id}"><h2>${esc(k.naziv)}</h2>${k.opis ? `<p class="uz">${esc(k.opis)}</p>` : ''}${m.length ? `<ul class="mreza">${m.map(pice).join('')}</ul>` : ''}${l.length ? `<ul class="lista">${l.map(stavka).join('')}</ul>` : ''}</section>`;
+  return `<section class="sek" id="${k.id}"><h2>${esc(p(k.naziv))}</h2>${k.opis ? `<p class="uz">${esc(p(k.opis))}</p>` : ''}${m.length ? `<ul class="mreza">${m.map(pice).join('')}</ul>` : ''}${l.length ? `<ul class="lista">${l.map(stavka).join('')}</ul>` : ''}</section>`;
 }
 function otvori(id, skoci) {
   const g = GRUPE.find((x) => x.id === id) || GRUPE.find((x) => x.sek.includes(id)) || GRUPE[0];
   if (g.id !== grupa) {
     grupa = g.id; document.documentElement.dataset.g = g.id;
-    $('#pod').innerHTML = g.sek.map((s) => `<a href="#${s}">${esc(kat[s].naziv.replace(/ kokteli$/, ''))}</a>`).join('');
+    $('#pod').innerHTML = g.sek.map((s) => `<a href="#${s}">${esc(p(kat[s].naziv).replace(/ (kokteli|cocktails)$/, ''))}</a>`).join('');
     $('#pod').scrollLeft = 0;
     $('#meni').innerHTML = g.sek.map((s) => sekcija(kat[s])).join('');
-    $('#tabovi').innerHTML = GRUPE.map((x) => `<button type="button" role="tab" aria-selected="${x === g}" data-g="${x.id}">${ik(IKONA[x.id])}${esc(x.naziv)}</button>`).join('') + '<button type="button" id="lupa">' + ik('<circle cx="10.5" cy="10.5" r="6.500"/><path d="m15.600 15.600 5 5"/>') + 'Traži</button>';
+    $('#tabovi').innerHTML = GRUPE.map((x) => `<button type="button" role="tab" aria-selected="${x === g}" data-g="${x.id}">${ik(IKONA[x.id])}${esc(p(x.naziv))}</button>`).join('') + '<button type="button" id="lupa">' + ik('<circle cx="10.5" cy="10.5" r="6.500"/><path d="m15.600 15.600 5 5"/>') + u('trazi') + '</button>';
   }
   if (skoci) { if (id !== g.id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: 0, behavior: 'instant' }); }
   prati();
@@ -193,7 +209,7 @@ addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnima
 const vel = $('#vel');
 $('#meni').addEventListener('click', (e) => {
   const b = e.target.closest('[data-i]'); if (!b) return; const s = stavke[b.dataset.i];
-  vel.innerHTML = `<button class="x" type="button" aria-label="Zatvori"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button><span class="pl"${s.boja ? ` style="--b:${esc(s.boja)}"` : ''}>${slika(s)}</span><div class="n"><span>${esc(s.naziv)}</span><b>${s.cena}</b></div>${s.opis ? `<p>${esc(s.opis)}</p>` : ''}${s.ukus ? `<p>Ukus: ${esc(s.ukus)}</p>` : ''}`;
+  vel.innerHTML = `<button class="x" type="button" aria-label="${u('zatvori')}"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button><span class="pl"${s.boja ? ` style="--b:${esc(s.boja)}"` : ''}>${slika(s)}</span><div class="n"><span>${esc(p(s.naziv))}</span><b>${s.cena}</b></div>${s.opis ? `<p>${esc(p(s.opis))}</p>` : ''}${s.ukus ? `<p>${u('ukus')}: ${esc(p(s.ukus))}</p>` : ''}`;
   vel.showModal();
 });
 vel.addEventListener('click', (e) => { if (e.target === vel || e.target.closest('.x')) vel.close(); });
@@ -203,15 +219,37 @@ const ravno = (s) => s.toLowerCase().replace(/đ/g, 'dj').normalize('NFD').repla
 function trazi() {
   const r = ravno($('#upit').value.trim()).split(/\s+/).filter(Boolean);
   const l = r.length ? stavke.filter((s) => r.every((x) => s.trag.includes(x))) : [];
-  $('#nadjeno').innerHTML = !r.length ? '<p class="nema">Upiši piće, jelo ili sastojak. Na primer limun, malina, džin ili pistać.</p>' : l.length ? `<ul>${l.map((s) => stavka({ ...s, opis: [s.kat.naziv, s.opis].filter(Boolean).join(': ') })).join('')}</ul>` : `<p class="nema">Nema ničega za „${esc($('#upit').value.trim())}“. Probaj kraću reč.</p>`;
+  $('#nadjeno').innerHTML = !r.length ? `<p class="nema">${u('pomoc')}</p>` : l.length ? `<ul>${l.map((s) => stavka({ ...s, opis: [p(s.kat.naziv), p(s.opis)].filter(Boolean).join(': ') })).join('')}</ul>` : `<p class="nema">${u('nema')(esc($('#upit').value.trim()))}</p>`;
 }
 $('#upit').addEventListener('input', trazi);
 $('#tr form').addEventListener('submit', (e) => { e.preventDefault(); $('#upit').blur(); });
 $('#zatvori').onclick = () => $('#tr').close();
 $('#tr').addEventListener('close', () => { $('#upit').value = ''; });
 
-fetch(OSNOVA + 'meni.json').then((r) => r.json()).then((d) => {
-  d.kategorije.forEach((k) => { kat[k.id] = k; k.stavke.forEach((s) => { s.kat = k; s.i = stavke.push(s) - 1; s.trag = ravno([s.naziv, s.opis, s.ukus, s.oznaka, k.naziv].filter(Boolean).join(' ')); }); });
+// Pretraga na engleskom nalazi i srpske i engleske reči.
+function tragovi() { stavke.forEach((s) => { const d = [s.naziv, s.opis, s.ukus, s.oznaka, s.kat.naziv].filter(Boolean); s.trag = ravno([...d, ...(EN ? d.map(naEn) : [])].join(' ')); }); }
+async function postavi(j) {
+  if (j === 'en' && !EN) {
+    try { const o = await fetch(OSNOVA + 'en.json'); if (!o.ok) return; EN = await o.json(); } catch (e) { return; }
+    tragovi();
+  }
+  jezik = j; document.documentElement.lang = j; document.title = u('meni');
+  $$('#jezik button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.l === j));
+  $$('[data-t]').forEach((e) => { e.textContent = u(e.dataset.t); });
+  $('#upit').placeholder = u('polje');
+  if (grupa) { const g = grupa, y = scrollY; grupa = ''; otvori(g); scrollTo({ top: y, behavior: 'instant' }); }
+}
+$('#jezik').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b || b.dataset.l === jezik) return;
+  try { localStorage.setItem('vibe-jezik', b.dataset.l); } catch (x) {}
+  postavi(b.dataset.l);
+});
+
+fetch(OSNOVA + 'meni.json').then((r) => r.json()).then(async (d) => {
+  d.kategorije.forEach((k) => { kat[k.id] = k; k.stavke.forEach((s) => { s.kat = k; s.i = stavke.push(s) - 1; }); });
+  tragovi();
+  let j = 'sr'; try { j = localStorage.getItem('vibe-jezik') || 'sr'; } catch (e) {}
+  if (j === 'en') await postavi('en');
   const h = location.hash.slice(1); otvori(h || 'kokteli', !!h);
 }).catch(() => { $('#meni').innerHTML = '<p style="padding-top:40px">Meni se nije učitao. Osveži stranicu ili pitaj konobara za meni.</p>'; });
 }
