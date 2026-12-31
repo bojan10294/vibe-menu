@@ -22,6 +22,7 @@
   html[data-g=kafa-i-sveze]{--akcent:#ffc57d}
   html[data-g=hrana]{--akcent:#c0e096}
   html[data-g=pica]{--akcent:#97d6f0}
+  html[data-ng][data-g=kokteli]{--akcent:#f2c96b}
   *{box-sizing:border-box;margin:0;padding:0;min-width:0}
   html{scroll-behavior:smooth;scroll-padding-top:66px;-webkit-text-size-adjust:100%}
   body{background:var(--bg) url(/img/skriljac.webp) 50% 0/900px;color:var(--ink);font:16.5px/1.42 Tekst,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -62,6 +63,14 @@
   .ozn{display:block;color:var(--akcent);font-size:14.5px;font-weight:600;margin-top:3px}
   .mreza li:first-child:nth-last-child(odd){grid-column:1/-1}
   .mreza li:first-child:nth-last-child(odd) .pl{aspect-ratio:1/.6}
+
+  /* novogodišnji pozdrav, samo dok važi NG */
+  .ng{position:relative;margin-top:22px;padding:30px 20px 26px;border-radius:22px;overflow:hidden;text-align:center;background:radial-gradient(circle at 50% -10%,#6a5123,#2f2b2a 62%,var(--dno));border:1px solid #6b5630}
+  .ng strong{display:block;font:850 clamp(50px,15vw,92px)/.86 var(--uska);text-transform:uppercase;color:#f2c96b}
+  .ng span{display:block;margin-top:12px;font-size:17px;color:var(--ink)}
+  .ng svg{position:absolute;inset:0;width:100%;height:100%;fill:#f2c96b;pointer-events:none}
+  .ng path{animation:sjaj 3.6s ease-in-out infinite}.ng path:nth-child(2n){animation-delay:1.2s}.ng path:nth-child(3n){animation-delay:2.3s}
+  @keyframes sjaj{0%,100%{opacity:.25}50%{opacity:.95}}
 
   .lista{margin-top:12px}
   .mreza+.lista{margin-top:22px;border-top:1px solid var(--linija)}
@@ -132,6 +141,33 @@ const GRUPE = [
   { id: 'hrana', naziv: 'Hrana', sek: ['kroasani', 'kase', 'slatko'] },
   { id: 'pica', naziv: 'Pića', sek: ['pivo', 'vino', 'zestoko', 'sokovi'] },
 ];
+// ---------- novogodišnji meni ----------
+// Važi samo između `od` i `do`, posle toga se sam vraća redovan meni. meni.json se ne dira.
+// Produžetak: promeniti `do`. Provera: ?ng prikazuje novogodišnji, ?redovan redovan, bez obzira na datum.
+const NG = {
+  od: '2026-12-31T00:00:00+01:00', do: '2027-01-01T07:00:00+01:00',
+  kokteli: ['Vibe', 'Gin & Grape', 'Long Island', 'French Kiss', 'Hugo Spritz'],
+  bezSekcija: ['signature', 'special', 'spritz', 'sour', 'classic', 'bez', 'sejkovi', 'kroasani', 'kase', 'slatko'],
+  bezStavki: ['Pistać kafa', 'Latte karamela', 'Čoko latte', 'Kinder Bueno, Ferrero Rocher, Nutella', 'Crna moka, bela moka', 'Irish kafa', 'Kakao', 'Topla čokolada',
+    'Ceđena pomorandža', 'Ceđeni grejp', 'Ceđeni mix', 'Vibe Fresh', 'Immuno elixir', 'Vitaminska bomba', 'Super detox', 'Smoothie'],
+};
+const upit = new URLSearchParams(location.search);
+const ng = upit.has('ng') || (!upit.has('redovan') && Date.now() >= Date.parse(NG.od) && Date.now() < Date.parse(NG.do));
+function novogodisnji(kategorije) {
+  const sve = kategorije.flatMap((k) => k.stavke);
+  const pet = NG.kokteli.map((n) => sve.find((s) => s.naziv === n)).filter(Boolean);
+  GRUPE[0].sek = ['ng'];
+  const ostaje = kategorije.filter((k) => !NG.bezSekcija.includes(k.id)).map((k) => ({ ...k, stavke: k.stavke.filter((s) => !NG.bezStavki.includes(s.naziv)) }));
+  for (const g of [...GRUPE]) {
+    if (g !== GRUPE[0]) g.sek = g.sek.filter((id) => ostaje.some((k) => k.id === id && k.stavke.length));
+    if (!g.sek.length) GRUPE.splice(GRUPE.indexOf(g), 1);
+  }
+  document.documentElement.dataset.ng = '';
+  return [{ id: 'ng', naziv: 'Novogodišnji kokteli', stavke: pet }, ...ostaje];
+}
+const ZVEZDE = [[9, 20, 9], [21, 72, 6], [14, 8, 5], [84, 8, 6], [80, 74, 8], [91, 24, 7], [3, 58, 4], [95, 54, 4]];
+const pozdrav = () => `<div class="ng"><svg aria-hidden="true">${ZVEZDE.map(([x, y, v]) => `<svg x="${x}%" y="${y}%" width="${v * 2}" height="${v * 2}" viewBox="0 0 20 20" overflow="visible" style="position:static"><path d="M10 0c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10z"/></svg>`).join('')}</svg><strong>${u('srecna')}</strong><span>${u('ngopis')}</span></div>`;
+
 const FOTO = new Set(['violet-royale', 'velvet-cherry', 'serbian-spritz', 'pistac-kafa', 'latte-karamela', 'domaca-kafa', 'kuvano-vino', 'kakao', 'limunada', 'ice-tea', 'kroasan-slatki', 'kroasan-slani', 'sladoled', 'posna-kasa', 'kasa-na-vodi', 'cokoladni-kranc', 'vocni-kranc']);
 const ZDELA = new Set(['protein-oats', 'pistachio-dream', 'berry-cheesecake', 'bueno-oats', 'peanut-banana', 'apple-cinnamon']);
 const IKONA = {
@@ -145,8 +181,8 @@ let kat = {}, stavke = [], grupa = '';
 
 // ---------- jezik ----------
 const TEKST = {
-  sr: { napomena: 'Cene su u dinarima. Za alergene i sastojke pitaj osoblje. Alkohol služimo samo punoletnima.', rez: 'Rezerviši sto', zatvori: 'Zatvori', trazi: 'Traži', polje: 'Piće ili sastojak', ukus: 'Ukus', pomoc: 'Upiši piće, jelo ili sastojak. Na primer limun, malina, džin ili pistać.', nema: (q) => `Nema ničega za „${q}“. Probaj kraću reč.`, meni: 'Vibe meni' },
-  en: { napomena: 'Prices are in Serbian dinars (RSD). Please ask our staff about allergens and ingredients. We serve alcohol to adults only.', rez: 'Book a table', zatvori: 'Close', trazi: 'Search', polje: 'Drink or ingredient', ukus: 'Taste', pomoc: 'Type a drink, dish or ingredient. For example lemon, raspberry, gin or pistachio.', nema: (q) => `Nothing found for “${q}”. Try a shorter word.`, meni: 'Vibe menu' },
+  sr: { napomena: 'Cene su u dinarima. Za alergene i sastojke pitaj osoblje. Alkohol služimo samo punoletnima.', rez: 'Rezerviši sto', zatvori: 'Zatvori', trazi: 'Traži', polje: 'Piće ili sastojak', ukus: 'Ukus', pomoc: 'Upiši piće, jelo ili sastojak. Na primer limun, malina, džin ili pistać.', nema: (q) => `Nema ničega za „${q}“. Probaj kraću reč.`, meni: 'Vibe meni', srecna: 'Srećna<br>Nova 2027', ngopis: 'Novogodišnji meni' },
+  en: { napomena: 'Prices are in Serbian dinars (RSD). Please ask our staff about allergens and ingredients. We serve alcohol to adults only.', rez: 'Book a table', zatvori: 'Close', trazi: 'Search', polje: 'Drink or ingredient', ukus: 'Taste', pomoc: 'Type a drink, dish or ingredient. For example lemon, raspberry, gin or pistachio.', nema: (q) => `Nothing found for “${q}”. Try a shorter word.`, meni: 'Vibe menu', srecna: 'Happy<br>New Year 2027', ngopis: 'New Year’s menu' },
 };
 let jezik = 'sr', EN = null;
 const u = (k) => TEKST[jezik][k];
@@ -179,7 +215,7 @@ function otvori(id, skoci) {
     grupa = g.id; document.documentElement.dataset.g = g.id;
     $('#pod').innerHTML = g.sek.map((s) => `<a href="#${s}">${esc(p(kat[s].naziv).replace(/ (kokteli|cocktails)$/, ''))}</a>`).join('');
     $('#pod').scrollLeft = 0;
-    $('#meni').innerHTML = g.sek.map((s) => sekcija(kat[s])).join('');
+    $('#meni').innerHTML = (ng && g === GRUPE[0] ? pozdrav() : '') + g.sek.map((s) => sekcija(kat[s])).join('');
     $('#tabovi').innerHTML = GRUPE.map((x) => `<button type="button" role="tab" aria-selected="${x === g}" data-g="${x.id}">${ik(IKONA[x.id])}${esc(p(x.naziv))}</button>`).join('') + '<button type="button" id="lupa">' + ik('<circle cx="10.5" cy="10.5" r="6.500"/><path d="m15.600 15.600 5 5"/>') + u('trazi') + '</button>';
   }
   if (skoci) { if (id !== g.id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: 0, behavior: 'instant' }); }
@@ -246,6 +282,7 @@ $('#jezik').addEventListener('click', (e) => {
 });
 
 fetch(OSNOVA + 'meni.json').then((r) => r.json()).then(async (d) => {
+  if (ng) d.kategorije = novogodisnji(d.kategorije);
   d.kategorije.forEach((k) => { kat[k.id] = k; k.stavke.forEach((s) => { s.kat = k; s.i = stavke.push(s) - 1; }); });
   tragovi();
   let j = 'sr'; try { j = localStorage.getItem('vibe-jezik') || 'sr'; } catch (e) {}
