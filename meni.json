@@ -50,7 +50,7 @@
  "stavke": [
   {"naziv": "Birra Moretti", "cena": 220, "mera": "0,25", "opis": "točeno"},
   {"naziv": "Heineken", "cena": 350, "mera": "0,25"},
-  {"naziv": "Zaječarsko", "cena": 250, "mera": "0,33"},
+  {"naziv": "Zaječarsko", "cena": 280, "mera": "0,33"},
   {"naziv": "Corona", "cena": 450, "mera": "0,33"},
   {"naziv": "Somersby", "cena": 310, "mera": "0,33", "opis": "jabuka, kruška, borovnica, mango"}
  ]},
