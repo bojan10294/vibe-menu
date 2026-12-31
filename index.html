@@ -147,7 +147,7 @@ const GRUPE = [
 const NG = {
   od: '2026-12-31T00:00:00+01:00', do: '2027-01-01T07:00:00+01:00',
   kokteli: ['Vibe', 'Gin & Grape', 'Long Island', 'French Kiss', 'Hugo Spritz'],
-  bezSekcija: ['signature', 'special', 'spritz', 'sour', 'classic', 'bez', 'sejkovi', 'kroasani', 'kase', 'slatko'],
+  bezSekcija: ['signature', 'special', 'spritz', 'sour', 'classic', 'bez', 'kafa', 'sejkovi', 'kroasani', 'kase', 'slatko'],
   bezStavki: ['Pistać kafa', 'Latte karamela', 'Čoko latte', 'Kinder Bueno, Ferrero Rocher, Nutella', 'Crna moka, bela moka', 'Irish kafa', 'Kakao', 'Topla čokolada',
     'Ceđena pomorandža', 'Ceđeni grejp', 'Ceđeni mix', 'Vibe Fresh', 'Immuno elixir', 'Vitaminska bomba', 'Super detox', 'Smoothie', 'Matcha latte', 'Ice kafa', 'Freezer', 'Birra Moretti'],
 };
@@ -157,6 +157,7 @@ function novogodisnji(kategorije) {
   const sve = kategorije.flatMap((k) => k.stavke);
   const pet = NG.kokteli.map((n) => sve.find((s) => s.naziv === n)).filter(Boolean);
   GRUPE[0].sek = ['ng'];
+  if (NG.bezSekcija.includes('kafa')) GRUPE.find((g) => g.id === 'kafa-i-sveze').naziv = 'Toplo & sveže';
   const ostaje = kategorije.filter((k) => !NG.bezSekcija.includes(k.id)).map((k) => ({ ...k, stavke: k.stavke.filter((s) => !NG.bezStavki.includes(s.naziv)) }));
   for (const g of [...GRUPE]) {
     if (g !== GRUPE[0]) g.sek = g.sek.filter((id) => ostaje.some((k) => k.id === id && k.stavke.length));
